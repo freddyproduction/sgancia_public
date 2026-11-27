@@ -42,12 +42,13 @@ class User(Base):
     avatar_icon: Mapped[str] = mapped_column(String(16),default='')
     avatar_version: Mapped[int] = mapped_column(default=1)
     theme: Mapped[str] = mapped_column(String(5), default='dark',server_default='dark')
+    locale: Mapped[str] = mapped_column(String(5), default='it',server_default='it')
     email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     auth_version: Mapped[int] = mapped_column(default=1)
     totp_secret: Mapped[str | None] = mapped_column(String(512))
     totp_pending: Mapped[str | None] = mapped_column(String(512))
     totp_last_counter: Mapped[int] = mapped_column(BigInteger, default=-1)
-    __table_args__ = (CheckConstraint("not archival or (deleted and not admin and not superadmin and status='suspended')",name='ck_users_archival'),CheckConstraint("not deleted or (not admin and not superadmin and status='suspended')",name='ck_users_deleted'),CheckConstraint("not superadmin or (admin and not deleted and status in ('active','suspended'))",name='ck_users_superadmin_active'),CheckConstraint("status in ('active','pending','suspended')"),CheckConstraint("theme in ('light','dark')",name='ck_users_theme'))
+    __table_args__ = (CheckConstraint("not archival or (deleted and not admin and not superadmin and status='suspended')",name='ck_users_archival'),CheckConstraint("not deleted or (not admin and not superadmin and status='suspended')",name='ck_users_deleted'),CheckConstraint("not superadmin or (admin and not deleted and status in ('active','suspended'))",name='ck_users_superadmin_active'),CheckConstraint("status in ('active','pending','suspended')"),CheckConstraint("theme in ('light','dark','sabb','bosco')",name='ck_users_theme'),CheckConstraint("locale in ('it','en','es','fr')",name='ck_users_locale'))
 
 
 class Session(Base):
@@ -281,6 +282,7 @@ class Category(Base):
     group_id: Mapped[str] = mapped_column(ForeignKey('groups.id', ondelete='CASCADE'), index=True)
     name: Mapped[str] = mapped_column(String(60))
     name_key: Mapped[str] = mapped_column(String(180))
+    icon: Mapped[str | None] = mapped_column(String(16), nullable=True)
     __table_args__ = (UniqueConstraint('group_id', 'name_key', name='uq_category_group_name'),)
 
 

@@ -119,7 +119,51 @@ Apri il frontend sulla porta configurata. Se il database è vuoto, **Configura l
 
 La CLI `docker compose exec api python -m app.cli init` resta un’alternativa per una nuova installazione, senza ripristino. Una seconda inizializzazione non sovrascrive l’istanza. La readiness ora può essere pronta anche prima del bootstrap, per permettere la configurazione web; se non è pronta verifica database e migrazioni, non creare tabelle manualmente.
 
-PostgreSQL persiste in `data/postgres/`, allegati in `data/attachments/` e backup server in `backups/`, esclusi da Git. Non modificare manualmente i file PostgreSQL. Il Compose include mail, automazioni, backup e Telegram (in attesa quando disabilitato), senza ulteriori porte pubblicate.
+### Percorsi dei dati e migrazione
+
+Compose usa bind mount sul computer host. Per impostazione predefinita:
+
+| Contenuto | Percorso host | Percorso nel container |
+|---|---|---|
+| Database PostgreSQL | `data/postgres/` | `/var/lib/postgresql/data` |
+| Allegati e ricevute | `data/attachments/` | `/app/storage` |
+| Backup automatici e manuali creati da `scripts/backup.sh` | `backups/automatic/` e `backups/` | `/app/backups` nel servizio automatico |
+
+Tutti i percorsi host sono relativi alla cartella del repository. Per spostarli, imposta nel file `.env`:
+
+```dotenv
+SGANCIA_DATA_DIR=/percorso/assoluto/sgancia-data
+SGANCIA_BACKUP_DIR=/percorso/assoluto/sgancia-archivi
+```
+
+`SGANCIA_DATA_DIR` contiene due sottocartelle, `postgres` e `attachments`; `SGANCIA_BACKUP_DIR` contiene gli archivi CLI e la sottocartella `automatic`. Puoi anche usare percorsi relativi al repository, ad esempio `SGANCIA_DATA_DIR=../dati/sgancia`. Il Compose usa i valori predefiniti se le variabili non sono impostate. Gli archivi portabili `.sgp` scaricati dal browser seguono la destinazione configurata nel browser, non queste cartelle.
+
+Per un’installazione esistente non basta cambiare `.env`: Compose vedrebbe directory vuote e potrebbe presentare la schermata di prima configurazione. Prima crea e verifica un backup su un supporto separato. Esempio di migrazione su Linux:
+
+```sh
+docker compose stop api mail worker backup telegram db
+mkdir -p /srv/sgancia/data /srv/sgancia/archivi
+rsync -a ./data/ /srv/sgancia/data/
+rsync -a ./backups/ /srv/sgancia/archivi/
+```
+
+Imposta in `.env`:
+
+```dotenv
+SGANCIA_DATA_DIR=/srv/sgancia/data
+SGANCIA_BACKUP_DIR=/srv/sgancia/archivi
+```
+
+Poi controlla e riavvia:
+
+```sh
+docker compose config --quiet && docker compose up -d
+docker compose ps
+```
+
+Verifica che database e API siano pronti, che un allegato esistente si apra e che gli archivi siano visibili. Mantieni la copia originale fino a verifica completata e a un backup riuscito nella nuova destinazione. Non usare `docker compose down -v` per spostare bind mount e non modificare manualmente i file interni di PostgreSQL. I percorsi devono essere scrivibili dal Docker host; per usare un disco/NAS monta prima la destinazione sull’host e prova backup e ripristino prima di affidarle dati reali.
+
+Non modificare manualmente i file PostgreSQL. Il Compose include mail, automazioni, backup e Telegram (in attesa quando disabilitato), senza ulteriori porte pubblicate.
 
 ## Storage privato degli allegati
 

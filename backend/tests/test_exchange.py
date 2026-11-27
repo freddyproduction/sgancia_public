@@ -3,7 +3,7 @@ from decimal import Decimal
 from fastapi.testclient import TestClient
 from app.main import app
 from app import exchange
-from app.models import ExpenseRevision,CurrencyChange
+from app.models import ExpenseRevision,CurrencyChange,Instance
 from sqlalchemy import select
 from conftest import login
 from test_api import group,expense
@@ -176,3 +176,15 @@ def test_live_currency_calculator_uses_same_exact_rounding(client,monkeypatch):
     assert response.status_code==200,response.text
     assert response.json()=={'original':2500,'converted':2250,'currency':'EUR'}
     assert client.post('/api/v1/currency-conversion',json={'amount':'10','base':'USD','quote':'GBP','token':fx['token']}).status_code==422
+
+
+def test_currency_catalog_contains_major_iso_and_precisions(client,database):
+    login(client)
+    with database() as db:
+        db.get(Instance,1).runtime_policy={'extended_currencies_enabled':True}
+        db.commit()
+    currencies=client.get('/api/v1/currencies').json()
+    assert {'JPY','CNY','INR','AED','KWD','BHD'}<=set(currencies)
+    assert client.post('/api/v1/currency-conversion',json={'amount':'1.234','base':'KWD','quote':'JPY','rate':'1'}).status_code==200
+    converted=client.post('/api/v1/currency-conversion',json={'amount':'1234','base':'JPY','quote':'KWD','rate':'0.001'}).json()
+    assert converted['original']==1234 and converted['converted']==1234

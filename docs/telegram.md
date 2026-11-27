@@ -19,7 +19,7 @@ Dati riservati e notifiche richiedono consensi separati, entrambi inizialmente s
 - `/gruppi`, `/saldi`, `/riepilogo`: gruppi e saldi autorizzati, con collegamenti al web.
 - `/spesa`: titolo, data, categoria, pubblico, voci, partecipanti, divisione uguale/percentuale/importi/pesi/quantità e più pagatori. Anteprima e conferma obbligatorie. `/valuta CODICE TASSO` consente il cambio manuale nel wizard.
 - `/spese`, `/cestino`: modifica, duplicazione, eliminazione e ripristino con controllo della versione.
-- `/foto`: scegliere una spesa, inviare foto/documento e confermare. Si applicano limiti, normalizzazione, quote e permessi degli allegati web. Nessun OCR automatico (blocco 12).
+- `/foto`: scegliere una spesa, inviare foto/documento e confermare. Si applicano limiti, normalizzazione, quote e permessi degli allegati web. Se il superadmin abilita l’OCR locale, una foto salvata può essere letta dalla sezione Allegati sul web; il bot non invia il testo riconosciuto in chat.
 - `/rimborsi`: il debitore può segnalare un pagamento; il ricevente conferma l’incasso e può annullarlo. La segnalazione del debitore non azzera il debito.
 - `/notifiche`: aggiornamenti autorizzati. Riepiloghi facoltativi secondo preferenze account/gruppo, fuso e frequenza del blocco 09.
 - `/annulla`, `/web`, `/scollega`: interrompere il wizard, aprire il sito, revocare.

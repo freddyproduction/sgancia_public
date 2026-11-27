@@ -20,6 +20,13 @@ class Policy(Strict):
     gate_duration:Duration=Field(default_factory=Duration)
     require_verified_email:bool=False
     uploads_enabled:bool=True
+    pwa_enabled:bool=True
+    offline_data_enabled:bool=True
+    themes_enabled:bool=True
+    category_icons_enabled:bool=True
+    ocr_enabled:bool=False
+    extended_currencies_enabled:bool=False
+    localization_enabled:bool=False
     attachment_max_bytes:int=Field(default=10485760,ge=1024,le=20971520)
     attachment_group_bytes:int=Field(default=104857600,ge=1024,le=10737418240)
     attachment_max_count:int=Field(default=20,ge=1,le=100)
@@ -53,3 +60,18 @@ def access_lifetime(db,kind):
     if duration['unit']=='browser':return 30*86400,None
     seconds=duration['value']*UNITS[duration['unit']]
     return seconds,seconds
+
+FEATURE_SWITCHES=('pwa_enabled','offline_data_enabled','themes_enabled','category_icons_enabled','ocr_enabled','extended_currencies_enabled','localization_enabled')
+LOCALIZATION_CATALOG_READY=True
+
+def feature_flags(db):
+    cfg=policy(db)
+    return {
+        'pwa_enabled':cfg['pwa_enabled'],
+        'offline_data_enabled':cfg['offline_data_enabled'] and cfg['pwa_enabled'],
+        'themes_enabled':cfg['themes_enabled'],
+        'category_icons_enabled':cfg['category_icons_enabled'],
+        'ocr_enabled':cfg['ocr_enabled'],
+        'extended_currencies_enabled':cfg['extended_currencies_enabled'],
+        'localization_enabled':cfg['localization_enabled'],
+    }

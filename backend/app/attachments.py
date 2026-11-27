@@ -125,6 +125,23 @@ def content(row,preview=False):
 def download(gid:str,aid:str,user=Depends(current),db=Depends(get_db)):
     return content(accessible(db,gid,aid,user))
 
+
+@router.post('/{gid}/attachments/{aid}/ocr')
+async def ocr_attachment(gid:str,aid:str,user=Depends(current),db=Depends(get_db)):
+    from .runtime_policy import policy
+    if not policy(db)['ocr_enabled']:
+        raise HTTPException(403,'L’OCR locale non è abilitato dal superadmin')
+    row=accessible(db,gid,aid,user)
+    throttle(db,'ocr:'+user.id,5,300)
+    if row.media_type not in ('image/jpeg','image/png','image/webp'):
+        raise HTTPException(415,'L’OCR è disponibile per le immagini JPG, PNG e WebP, non per questo allegato')
+    try:data=read_blob(row.storage_key+'.blob',row.sha256)
+    except (OSError,ValueError):raise HTTPException(503,'File non disponibile o danneggiato: contatta l’amministratore') from None
+    from .ocr import OCRTimeout,OCRUnavailable,extract
+    try:return await run_in_threadpool(extract,data)
+    except OCRTimeout:raise HTTPException(504,'La lettura ha superato il tempo massimo. Riprova con un’immagine più nitida o ritagliata.') from None
+    except OCRUnavailable:raise HTTPException(503,'Motore OCR locale non disponibile: contatta l’amministratore') from None
+
 @router.get('/{gid}/attachments/{aid}/preview')
 def preview(gid:str,aid:str,user=Depends(current),db=Depends(get_db)):
     row=accessible(db,gid,aid,user)
@@ -150,7 +167,7 @@ def limits(gid:str,user=Depends(current),db=Depends(get_db)):
     membership(db,gid,user)
     from .runtime_policy import policy
     limits=policy(db)
-    return {'max_bytes':limits['attachment_max_bytes'],'group_bytes_per_account':limits['attachment_group_bytes'],'max_count':limits['attachment_max_count'],'uploads_enabled':limits['uploads_enabled']}
+    return {'max_bytes':limits['attachment_max_bytes'],'group_bytes_per_account':limits['attachment_group_bytes'],'max_count':limits['attachment_max_count'],'uploads_enabled':limits['uploads_enabled'],'ocr_enabled':limits['ocr_enabled']}
 
 
 def revision_visible(db,row,actor):

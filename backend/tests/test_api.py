@@ -398,6 +398,39 @@ def test_group_categories_are_unique_and_do_not_discover_secrets(client):
         login(carol,'carol');assert 'Categoria segreta non condivisa' not in carol.get(url).text
 
 
+def test_group_category_icons_are_group_scoped_and_allowlisted(client):
+    login(client);gid,ids=group(client)
+    base=f'/api/v1/groups/{gid}'
+    assert client.post(base+'/categories',json={'name':'Benzina'}).status_code==201
+    custom=client.put(base+'/category-icons',json={'name':'Benzina','icon':'🚗'})
+    builtin=client.put(base+'/category-icons',json={'name':'Casa','icon':'🌿'})
+    assert custom.status_code==200 and custom.json()=={'name':'Benzina','icon':'🚗'}
+    assert builtin.status_code==200 and builtin.json()=={'name':'Casa','icon':'🌿'}
+    assert client.get(base+'/category-icons').json()=={'Benzina':'🚗','Casa':'🌿'}
+    assert client.put(base+'/category-icons',json={'name':'Benzina','icon':'<script>'}).status_code==422
+    assert client.put(base+'/category-icons',json={'name':'Inesistente','icon':'🧾'}).status_code==404
+
+
+def test_ocr_is_disabled_by_default_and_requires_global_policy(client):
+    login(client);gid,_=group(client)
+    path=f'/api/v1/groups/{gid}/attachments/not-a-real-attachment/ocr'
+    assert client.get('/api/v1/admin/operations/policy').json()['ocr_enabled'] is False
+    assert client.post(path).status_code==403
+
+
+def test_global_feature_switches_are_enforced_by_apis(client,database):
+    login(client);gid,_=group(client)
+    with database() as db:
+        db.get(Instance,1).runtime_policy={'pwa_enabled':False,'offline_data_enabled':False,'themes_enabled':False,'category_icons_enabled':False}
+        db.commit()
+    flags=client.get('/api/v1/auth/features').json()
+    assert flags=={'pwa_enabled':False,'offline_data_enabled':False,'themes_enabled':False,'category_icons_enabled':False,'ocr_enabled':False,'extended_currencies_enabled':False,'localization_enabled':False}
+    assert client.get('/api/v1/auth/me').json()['features']==flags
+    assert client.put('/api/v1/auth/preferences',json={'theme':'light'}).status_code==403
+    assert client.get(f'/api/v1/groups/{gid}/category-icons').json()=={}
+    assert client.put(f'/api/v1/groups/{gid}/category-icons',json={'name':'Cibo','icon':'🍽️'}).status_code==403
+
+
 def test_settle_suggestion_virtual_confirmed_registered_pending_and_retry(client):
     login(client);gid,ids=group(client)
     virtual=client.post(f'/api/v1/groups/{gid}/participants',json={'name':'Virtuale'}).json()['id']
@@ -659,3 +692,9 @@ def test_finance_reads_stay_coherent_during_concurrent_expense_writes(client,dat
             assert summary['expenses_total']==count*10000
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(operation,range(18)))
+
+
+def test_extended_currencies_require_superadmin_enablement(client):
+    login(client)
+    assert 'JPY' not in client.get('/api/v1/currencies').json()
+    assert client.post('/api/v1/groups',json={'name':'Yen','currency':'JPY'}).status_code==403

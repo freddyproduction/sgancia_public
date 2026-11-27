@@ -5,6 +5,7 @@ from sqlalchemy import select,delete,update
 from .schemas import Strict,Credentials
 from .models import User,Session,RecoveryCode,AccountToken,Instance,GateGrant,Passkey,WebChallenge
 from .db import get_db
+from .localization import translate
 from .security import current,admin,recent,verify,passwords,cipher,token,digest,audit,throttle,peer
 from .config import settings
 from .mail_delivery import configured,enqueue
@@ -41,7 +42,11 @@ def issue_token(db,user,purpose,queue=True):
     db.execute(update(AccountToken).where(AccountToken.user_id==user.id,AccountToken.purpose==purpose).values(used=True))
     db.add(AccountToken(token_hash=digest(clear),user_id=user.id,purpose=purpose,email=user.email,auth_version=user.auth_version,expires=expires))
     url=settings.public_origin+'/account-action#'+purpose+'.'+clear
-    if queue:enqueue(db,user.email,'Sgancia — '+('verifica email' if purpose=='verify' else 'recupero password'),'Apri questo link e conferma l’operazione entro '+('24 ore' if purpose=='verify' else '30 minuti')+':\n'+url+'\n\nSe non hai richiesto questa operazione, ignora il messaggio. Non condividere il link.',expires,token_hash=digest(clear))
+    if queue:
+        subject=translate(user.locale,'Sgancia — verifica email' if purpose=='verify' else 'Sgancia — recupero password')
+        duration=translate(user.locale,'24 ore' if purpose=='verify' else '30 minuti')
+        body=translate(user.locale,'Apri questo link e conferma l’operazione entro {duration}:\n{url}\n\nSe non hai richiesto questa operazione, ignora il messaggio. Non condividere il link.',duration=duration,url=url)
+        enqueue(db,user.email,subject,body,expires,token_hash=digest(clear))
     return url
 
 

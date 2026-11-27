@@ -4,13 +4,13 @@
 
 Spese condivise, conti chiari e uno spazio sul tuo server. Gratuito, open source e self-hosted, con FastAPI, PostgreSQL e React. Licenza [AGPL-3.0-only](LICENSE).
 
-> **0.2.0-dev · sviluppo attivo.** Funzioni consegnate e testate localmente; qualificazione su server e dispositivi reali ancora aperta. PWA/offline completa e OCR non sono ancora disponibili. [Funzionalità e roadmap](ROADMAP.md).
+> **0.2.0-dev · sviluppo attivo.** Funzioni consegnate e testate localmente; qualificazione su server e dispositivi reali ancora aperta. PWA e dati offline opt-in sono disponibili: soltanto gruppi scelti e spese pubbliche, cifrate con un codice separato; le nuove spese si sincronizzano dopo l’accesso online. OCR locale per immagini ricevute, disattivato di default e attivabile dal superadmin. [Funzionalità e roadmap](ROADMAP.md).
 
 ## Cosa puoi fare
 
 Gruppi e partecipanti, spese con più voci e pagatori, pubblici riservati, valute e conversioni, saldi Smart e rimborsi confermati dal ricevente. Storico, cestino, allegati, modelli, ricorrenze, statistiche, budget, import/export e PDF. Account con MFA/passkey, Amici con link personali, notifiche, bot Telegram e pannello globale con backup cifrati e audit. Backup portabili di installazione e singoli gruppi, con ripristino iniziale senza creare un altro admin.
 
-Telegram, link ospiti e backup automatici richiedono attivazione/configurazione; SMTP e notifiche esterne richiedono i propri parametri. La [roadmap](ROADMAP.md) distingue ciò che è disponibile da ciò che va abilitato e da ciò che deve ancora arrivare.
+Telegram, link ospiti e backup automatici richiedono attivazione/configurazione; SMTP e notifiche esterne richiedono i propri parametri. I dettagli tecnici sulla precisione sono in [docs/valute.md](docs/valute.md). La [roadmap](ROADMAP.md) distingue ciò che è disponibile da ciò che va abilitato e da ciò che deve ancora arrivare. Il superadmin può attivare/disattivare dal pannello PWA, archivio offline, temi, icone categoria, OCR e valute ISO aggiuntive. JPY/KRW/VND hanno zero decimali; BHD/JOD/KWD tre. Le nuove valute sono off inizialmente; i dati storici non vengono convertiti. Le copie offline cifrate preesistenti restano sul dispositivo.
 
 ## Avvio con Docker Compose
 
@@ -59,6 +59,12 @@ Porta predefinita **8088**, bind predefinito loopback; il database non espone po
 
 Sono supportati dominio HTTPS, localhost, 127.0.0.1 e IP LAN HTTP dichiarato esplicitamente. L’esposizione tramite Nginx/Cloudflare Tunnel è a cura del gestore. Segui [installazione](docs/installazione.md), [amministrazione](docs/amministrazione.md) e [checklist rilascio](docs/rilascio.md).
 
+## Dove vengono salvati i dati
+
+Con le impostazioni predefinite di Docker Compose, PostgreSQL salva in `data/postgres/`, gli allegati in `data/attachments/` e gli archivi server in `backups/` (quelli automatici in `backups/automatic/`). Sono percorsi sul computer host e restano esclusi da Git. I file `.sgp` creati dal browser vengono invece salvati nella destinazione scelta dal browser.
+
+Puoi cambiare il percorso host con `SGANCIA_DATA_DIR` e `SGANCIA_BACKUP_DIR` nel file `.env`. Prima di cambiare un’installazione esistente, copia i dati a servizi fermi e verifica il recupero; cambiare il percorso senza copiare i dati avvia directory vuote. Procedura e esempio Docker Compose: [percorsi e migrazione dati](docs/installazione.md#percorsi-dei-dati-e-migrazione).
+
 ## Migrare o ripristinare
 
 - **Intera installazione su un nuovo server:** sulla sorgente vai in **Impostazioni → Amministrazione → Migrazione e backup portabili**, scarica `.sgp` scegliendo la password. Prepara la destinazione come sopra con nuove chiavi tecniche e scegli **Ripristina o migra** prima di creare account. Dopo il recupero accedi con chiave globale e account originali; verifica SMTP, Telegram e automatismi prima di riattivarli.
@@ -71,7 +77,7 @@ Sono supportati dominio HTTPS, localhost, 127.0.0.1 e IP LAN HTTP dichiarato esp
 
 - **[Guida utente](docs/guida-utente.md)**, disponibile anche nell’app da Guida e informazioni e prima del login su `/help`.
 - [Telegram](docs/telegram.md), [account e sicurezza](docs/sicurezza-account.md), [metodi di pagamento](docs/metodi-pagamento.md), [accesso ai gruppi](docs/accesso-gruppi.md), [inviti globali e approvazioni](docs/inviti-globali.md).
-- [Amici e link personali](docs/amici.md).
+- [Amici e link personali](docs/amici.md), [installazione PWA e aggiornamenti](docs/pwa.md).
 - [Allegati](docs/allegati.md), [import/export](docs/importazione-esportazione.md), [notifiche](docs/notifiche.md), [modelli e ricorrenze](docs/modelli-ricorrenze-anticipi.md).
 - [Installazione](docs/installazione.md), [migrazione e backup portabili](docs/backup-portabile.md), [backup/ripristino server](docs/backup-ripristino.md), [aggiornamenti](docs/aggiornamenti.md), [troubleshooting](docs/troubleshooting.md), [operatività](docs/operativita.md).
 - [API](docs/api.md), [database](docs/schema-database.md), [architettura e permessi](docs/architettura-sicurezza.md), [sviluppo](docs/sviluppo.md), [Git e pubblicazione](docs/git.md).

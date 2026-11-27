@@ -51,6 +51,16 @@ Rilevato il 4 novembre 2026 dai metadati dell’immagine runtime e dal lockfile 
 | webauthn | 3.0.1 | BSD-3-Clause |
 | websockets | 17.4 | BSD-3-Clause |
 
+## Strumenti di sistema del runtime Docker
+
+| Componente | Uso | Licenza dichiarata |
+|---|---|---|
+| Tesseract OCR (`tesseract-ocr`) | Lettura locale facoltativa di immagini ricevute | Apache-2.0 ([codice](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE)) |
+| `tessdata_fast` italiano e inglese | Dati lingua inclusi dai pacchetti Debian | Apache-2.0 ([repository dati](https://github.com/tesseract-ocr/tessdata_fast/blob/main/LICENSE)) |
+| Leptonica | Elaborazione immagini usata da Tesseract | BSD-2-Clause |
+
+Le versioni effettive dipendono dai pacchetti Debian Trixie risolti durante la build Docker; registrare versioni e avvisi delle dipendenze nell’inventario pre-release.
+
 ## Frontend e strumenti build/test
 
 | Pacchetto | Versione | Licenza dichiarata |

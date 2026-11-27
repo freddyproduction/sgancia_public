@@ -14,8 +14,8 @@
     "id": "account",
     "title": "Account, aspetto e metodi di pagamento",
     "paragraphs": [
-      "In Impostazioni modifica nome, email e password, gestisci MFA, passkey e sessioni. Le operazioni sensibili richiedono Conferma identità recente: quando necessario si apre un popup per password account e codice MFA/recupero se attivo. Dopo la verifica torna al modulo e premi di nuovo il pulsante dell’operazione; non viene ripetuta automaticamente. Il tema chiaro o scuro è salvato sull’account e si applica anche agli altri dispositivi.",
-      "I nuovi account iniziano con il tema scuro; puoi cambiarlo in Aspetto. Le preferenze degli account esistenti restano invariate. In Il mio account puoi scegliere una foto o un’icona che ti segue nel saluto, nel menu e nei membri dei tuoi gruppi. Per foto account, gruppi e metodi di pagamento si apre un’anteprima: oltre 2 MB viene chiesto di comprimere, scegli adattamento automatico o ritaglio quadrato con zoom e posizione; poi salva il modulo. L’originale resta invariato. Aggiungi i tuoi metodi di pagamento con descrizione, dati utili e immagine nei limiti indicati. Sono recapiti per ricevere denaro: Sgancia non conserva carte per addebiti e non effettua pagamenti. Controlla destinatario e importo prima di usare servizi esterni."
+      "In Impostazioni modifica nome, email e password, gestisci MFA, passkey e sessioni. Le operazioni sensibili richiedono Conferma identità recente: quando necessario si apre un popup per password account e codice MFA/recupero se attivo. Dopo la verifica torna al modulo e premi di nuovo il pulsante dell’operazione; non viene ripetuta automaticamente. I temi Chiaro, Scuro, Sabbia e Bosco si salvano sull’account e si applicano anche agli altri dispositivi.",
+      "I nuovi account iniziano con il tema scuro; puoi cambiarlo in Aspetto. Le preferenze degli account esistenti restano invariate. Il pulsante rapido alterna Chiaro/Scuro o Sabbia/Bosco, mantenendo la palette scelta. In Il mio account puoi scegliere una foto o un’icona che ti segue nel saluto, nel menu e nei membri dei tuoi gruppi. Per foto account, gruppi e metodi di pagamento si apre un’anteprima: oltre 2 MB viene chiesto di comprimere, scegli adattamento automatico o ritaglio quadrato con zoom e posizione; poi salva il modulo. L’originale resta invariato. Aggiungi i tuoi metodi di pagamento con descrizione, dati utili e immagine nei limiti indicati. Sono recapiti per ricevere denaro: Sgancia non conserva carte per addebiti e non effettua pagamenti. Controlla destinatario e importo prima di usare servizi esterni."
     ]
   },
   {
@@ -34,9 +34,9 @@
     "id": "spese",
     "title": "Inserire e modificare una spesa",
     "paragraphs": [
-      "Premi Aggiungi spesa, compila titolo, data, categoria e note. Aggiungi una o più voci. Per ogni voce la casella accanto al nome indica chi divide il costo, la stella chi ha anticipato. Più pagatori possono indicare anticipi precisi o dividere automaticamente il resto. Puoi creare categorie del gruppo.",
+      "Premi Aggiungi spesa, compila titolo, data, categoria e note. Aggiungi una o più voci. Per ogni voce la casella accanto al nome indica chi divide il costo, la stella chi ha anticipato. Più pagatori possono indicare anticipi precisi o dividere automaticamente il resto. Puoi creare categorie del gruppo e scegliere per ciascuna un’icona fra i simboli disponibili; la scelta è condivisa nel gruppo.",
       "Sono disponibili parti uguali, percentuali, importi esatti, pesi e quantità. Nei campi importo puoi usare 12,50 + 8,90 oppure 100 * (1 - 20%). Controlla sempre l’anteprima: la somma dei pagatori e delle quote deve coincidere con il totale.",
-      "Esempio sintetico: Anna anticipa 60 EUR per Anna, Luca e Bea in parti uguali. Ogni quota è 20 EUR; ad Anna devono tornare 40 EUR. I resti al centesimo sono distribuiti in modo deterministico.",
+      "Esempio sintetico: Anna anticipa 60 EUR per Anna, Luca e Bea in parti uguali. Ogni quota è 20 EUR; ad Anna devono tornare 40 EUR. I resti all’unità minima della valuta sono distribuiti in modo deterministico.",
       "Usa la matita per modificare, il cestino per eliminare. Nel modulo puoi togliere una voce; eliminando l’ultima si elimina l’intera spesa. La cronologia conserva le revisioni. Se qualcuno ha cambiato la stessa spesa, ricarica la versione corrente prima di confermare.",
       "Su mobile le azioni di ogni spesa sono raggruppate con nomi visibili: Cronologia, Allegati, Modello, Duplica, Modifica ed Elimina; Visibilità compare per le spese riservate modificabili. Su computer passa il mouse sulle icone per leggere le descrizioni. Il pulsante ? accanto a Le spese apre la spiegazione di tutte le azioni, anche da telefono o tastiera, senza eseguirle."
     ]
@@ -54,8 +54,8 @@
     "id": "valute",
     "title": "Valute e conversione",
     "paragraphs": [
-      "La valuta principale si gestisce nelle impostazioni del gruppo. Per una spesa in valuta diversa scegli la valuta originale e, se desiderato, il cambio automatico: la quotazione disponibile viene applicata all’inserimento e conservata con la spesa. Non è un cambio in tempo reale garantito né una transazione bancaria. Se il servizio non è disponibile puoi usare un tasso manuale.",
-      "Il cambio della valuta principale richiede anteprima e conferma perché converte i conti esistenti e conserva lo storico. In panoramica valute diverse restano separate: non si sommano EUR e USD senza una conversione esplicita."
+      "La valuta principale si gestisce nelle impostazioni del gruppo. Il selettore propone 20 valute storiche; il superadmin può abilitare le valute ISO aggiuntive nel pannello Amministrazione e operatività → Politiche (la funzione è spenta inizialmente). JPY, KRW e VND non hanno cifre decimali; BHD, JOD e KWD ne hanno tre. Per una spesa in valuta diversa scegli la valuta originale e il cambio automatico o manuale: la quotazione applicata viene conservata con la spesa. Il cambio automatico dipende dalle valute coperte dal servizio e non è un cambio bancario garantito.",
+      "Gli importi sono calcolati e arrotondati all’unità minima ISO di ciascuna valuta. Il cambio della valuta principale richiede anteprima e conferma perché converte i conti esistenti e conserva lo storico. In panoramica valute diverse restano separate: non si sommano EUR e USD senza una conversione esplicita."
     ]
   },
   {
@@ -106,7 +106,7 @@
     "paragraphs": [
       "L’admin abilita Telegram nelle impostazioni globali e salva; non occorre usare il terminale. Apri il bot dalla Panoramica, invia /id, inserisci quell’ID nelle impostazioni account e genera un collegamento monouso valido cinque minuti. Solo il tuo ID può completarlo in chat privata.",
       "Riservate e notifiche richiedono consensi separati, inizialmente spenti. Usa /gruppi, /saldi, /spesa, /spese, /cestino, /foto, /rimborsi e /notifiche. Il wizard propone un’anteprima da confermare. Puoi scollegarti dal web o con /scollega; i comandi avanzati rimandano al web.",
-      "Non inviare mai chiave globale, password o codici MFA al bot. Telegram è un servizio esterno che riceve i dati autorizzati. L’OCR delle foto non è ancora disponibile."
+      "Non inviare mai chiave globale, password o codici MFA al bot. Telegram è un servizio esterno che riceve i dati autorizzati. Le foto scontrino salvate dal bot possono essere lette in seguito dalla sezione Allegati sul web quando il superadmin ha abilitato l’OCR locale."
     ]
   },
   {
@@ -129,8 +129,16 @@
     "paragraphs": [
       "Disponibile: account e sicurezza, gruppi e ruoli, spese composte/riservate, valute, saldi Smart, rimborsi, allegati, storico, import/export, statistiche, notifiche e bot Telegram.",
       "Da abilitare o configurare: Telegram, SMTP e verifica email, email di notifica, backup automatici e prove di recupero, link ospiti, ricorrenze e rivelazioni. Alcune opzioni spettano all’admin globale; altre all’autore o ai gestori del gruppo.",
-      "In arrivo: PWA/offline completa, OCR locale e ulteriori miglioramenti della roadmap. Restano prove reali di passkey su Mac/iPhone, SMTP e Telegram, server Linux, HTTPS/proxy e CI remota. La versione corrente è di sviluppo, non una dichiarazione di prima release stabile.",
+      "La PWA è installabile e conserva la schermata e le risorse statiche. La consultazione offline opt-in e la coda cifrata delle spese pubbliche sono disponibili. L’OCR locale delle immagini va abilitato dal superadmin, propone testo e importi modificabili e non salva spese automaticamente; i PDF non sono supportati. Restano prove reali su iOS/Android/desktop, passkey su Mac/iPhone, SMTP e Telegram, server Linux, HTTPS/proxy e CI remota. La versione corrente è di sviluppo, non una dichiarazione di prima release stabile.",
       "Backup portabili dell’installazione e dei singoli gruppi, ripristino iniziale e personalizzazione sono disponibili. Restano in programma: rafforzamento della sicurezza con prove di attacco isolate; studio di cifratura end-to-end (oggi non disponibile); accesso Google/GitHub aggiuntivo senza rimuovere gli account Sgancia. Gestione multipla dei superadmin, ruoli negli inviti/approvazioni e permessi degli admin globali sono disponibili nella gestione globale. La roadmap distingue le funzioni pianificate da quelle realmente disponibili."
+    ]
+  },
+  {
+    "id": "pwa",
+    "title": "Installare e aggiornare Sgancia",
+    "paragraphs": [
+      "La PWA si installa da un’origine sicura: HTTPS oppure localhost. Su iPhone/iPad apri Sgancia in Safari, tocca Condividi e scegli Aggiungi alla schermata Home. Su Mac e nei browser che lo supportano usa Installa Sgancia o la voce equivalente nel menu.",
+      "Gli aggiornamenti vengono scaricati in background e Sgancia mostra Aggiorna ora quando sono pronti. Da Impostazioni → Il mio account → Dati offline su questo browser puoi scegliere gruppi e conservare solo le spese pubbliche, cifrate con un codice offline separato di almeno 12 caratteri, diverso dalla password e non recuperabile. Spese riservate e allegati restano esclusi. Offline puoi accodare una spesa pubblica semplice, divisa in parti uguali con un pagatore; i saldi cambiano solo dopo la verifica e sincronizzazione online. Permessi revocati non aggiornano una copia già scaricata mentre il dispositivo è offline. Le API non vengono salvate nel service worker."
     ]
   }
 ]

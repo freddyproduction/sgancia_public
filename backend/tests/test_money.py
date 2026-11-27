@@ -1,7 +1,7 @@
 from decimal import Decimal
 import pytest
 from hypothesis import given, strategies as st
-from app.money import calculate, minor, allocate
+from app.money import calculate, minor, allocate, decimal_amount, convert_minor, threshold_minor
 
 
 @pytest.mark.parametrize('expression,expected', [('12,50 + 8,90 + 4,20',2560), ('(10+5)*2',3000), ('100 * 20%',2000), ('1/3',33), ('0.005',1), ('-1,005',-101)])
@@ -25,3 +25,19 @@ def test_conservation(total, values):
     assert sum(result.values()) == total
     assert all(v>=0 for v in result.values())
     assert result == allocate(total, dict(reversed(list(weights.items()))))
+
+
+def test_iso_currency_minor_units_and_cross_precision_conversion():
+    assert minor('12', 'JPY') == 12
+    assert minor('1,234', 'KWD') == 1234
+    assert minor('1,234', 'EUR') == 123
+    assert decimal_amount(1234, 'KWD') == '1.234'
+    assert decimal_amount(12, 'JPY') == '12'
+    assert convert_minor(1234, Decimal('750'), 'KWD', 'JPY') == 926
+
+
+def test_notification_threshold_is_major_unit_based_across_exponents():
+    assert threshold_minor(100, 'EUR') == 100
+    assert threshold_minor(100, 'JPY') == 1
+    assert threshold_minor(100, 'KWD') == 1000
+    assert threshold_minor(1, 'JPY') == 1

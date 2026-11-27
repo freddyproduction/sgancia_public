@@ -56,6 +56,7 @@ Versione 0.2.0-dev. Fonte autorevole: `/api/openapi.json`; interfaccia `/api/doc
 | GET | `/api/v1/auth/email/status` | Email Status |
 | POST | `/api/v1/auth/email/verify` | Confirm Email |
 | GET | `/api/v1/auth/entry-policy` | Entry Policy |
+| GET | `/api/v1/auth/features` | Features |
 | POST | `/api/v1/auth/gate` | Unlock |
 | POST | `/api/v1/auth/gate/forget` | Forget Gate |
 | GET | `/api/v1/auth/installation-passkeys` | Keys |
@@ -116,6 +117,7 @@ Versione 0.2.0-dev. Fonte autorevole: `/api/openapi.json`; interfaccia `/api/doc
 | GET | `/api/v1/groups/{gid}/attachment-limits` | Limits |
 | DELETE | `/api/v1/groups/{gid}/attachments/{aid}` | Remove |
 | GET | `/api/v1/groups/{gid}/attachments/{aid}/content` | Download |
+| POST | `/api/v1/groups/{gid}/attachments/{aid}/ocr` | Ocr Attachment |
 | GET | `/api/v1/groups/{gid}/attachments/{aid}/preview` | Preview |
 | POST | `/api/v1/groups/{gid}/attachments/{aid}/restore` | Restore |
 | POST | `/api/v1/groups/{gid}/backup` | Export Group |
@@ -172,6 +174,8 @@ Versione 0.2.0-dev. Fonte autorevole: `/api/openapi.json`; interfaccia `/api/doc
 | GET | `/api/v1/groups/{group_id}/balances` | Balances |
 | GET | `/api/v1/groups/{group_id}/categories` | Categories |
 | POST | `/api/v1/groups/{group_id}/categories` | Create Category |
+| GET | `/api/v1/groups/{group_id}/category-icons` | Category Icons |
+| PUT | `/api/v1/groups/{group_id}/category-icons` | Set Category Icon |
 | PUT | `/api/v1/groups/{group_id}/currency` | Change Currency |
 | POST | `/api/v1/groups/{group_id}/expenses` | Create Expense |
 | GET | `/api/v1/groups/{group_id}/expenses` | List Expenses |

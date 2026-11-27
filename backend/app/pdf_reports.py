@@ -2,7 +2,6 @@
 from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
-from decimal import Decimal
 import reportlab
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -23,7 +22,9 @@ def text(value):
     return escape(value).replace('\n','<br/>')
 
 
-def amount(value,currency):return f'{Decimal(value)/100:.2f} {currency}'
+from .money import decimal_amount
+
+def amount(value,currency):return f'{decimal_amount(value,currency)} {currency}'
 
 
 def report_pdf(data):

@@ -30,6 +30,15 @@ def test_theme_isolated_between_accounts_and_validated(client):
     assert client.get('/api/v1/auth/me').json()['theme']=='light'
 
 
+def test_builtin_theme_presets_are_saved_and_returned(client):
+    login(client)
+    for theme in ('sabb','bosco'):
+        response=client.put('/api/v1/auth/preferences',json={'theme':theme})
+        assert response.status_code==200,response.text
+        assert response.json()['theme']==theme
+        assert client.get('/api/v1/auth/me').json()['theme']==theme
+
+
 def test_theme_requires_session_and_csrf(client):
     assert client.put('/api/v1/auth/preferences',json={'theme':'dark'}).status_code==403
     login(client)

@@ -1,6 +1,5 @@
 """Group-locked, previewed operations; immutable expense revisions survive merges."""
 import time,json,hashlib,copy
-from decimal import Decimal
 from fastapi import APIRouter,Depends,HTTPException,Header,Request
 from pydantic import Field
 from sqlalchemy import select,update
@@ -246,7 +245,9 @@ def replace_map(values,source,target):
 def save_revision(db,row,items,audience,entries,user,snapshot=None):
     row.version+=1;row.items=copy.deepcopy(items);row.audience=audience
     if snapshot is None:
-        amount=lambda n:format(Decimal(n)/100,'.2f')
+        from .money import decimal_amount
+        currency=db.get(Group,row.group_id).currency
+        amount=lambda n:decimal_amount(n,currency)
         snapshot={'title':row.title,'description':row.description,'date':row.date,'category':row.category,'currency':db.get(Group,row.group_id).currency,'audience':audience,'payers':{},'items':[{'title':i['title'],'amount':amount(i['amount_minor']),'mode':'exact','shares':{k:amount(v) for k,v in i['shares'].items()},'payers':{k:amount(v) for k,v in i['payers'].items() if v}} for i in items]}
         if row.deleted:snapshot['deleted']=True
     previous=db.get(ExpenseRevision,(row.id,row.version-1))

@@ -4,7 +4,7 @@ Documentazione generata dal codice: `/api/docs`, schema `/api/openapi.json`. Ver
 
 L’API è same-origin. Le scritture con sessione richiedono il cookie `sg_session`, il gate `sg_gate` e `X-CSRF-Token` corrispondente a `sg_csrf`. Sono rifiutate origini non autorizzate. I cookie di sessione/gate sono HttpOnly; il token CSRF è leggibile dal client. Nessun CORS permissivo.
 
-- `POST /auth/gate`, `GET /auth/policy`, `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout`.
+- `POST /auth/gate`, `GET /auth/policy`, `GET /auth/features` (solo booleani, senza dati account), `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout`. Le feature flags vengono da Politiche; soltanto superadmin può modificarle.
 - `/auth/sessions`, `/auth/reauth`, `/auth/totp/setup`, `/auth/totp/confirm`.
 - `/auth/passkeys`: opzioni/verifica di registrazione e accesso, elenco, rimozione. Challenge monouso con scadenza; verifica origine, RP, firma e user verification.
 - `/admin/users`, `/admin/users/{id}/status`, `/admin/registration`, `/admin/invitations`, `/admin/gate`.
@@ -18,7 +18,7 @@ L’API è same-origin. Le scritture con sessione richiedono il cookie `sg_sessi
 
 Le creazioni di spese e rimborsi richiedono `Idempotency-Key` (8–150 caratteri). Stessa chiave e stesso corpo restituiscono la prima risposta; un corpo diverso riceve 409. Le chiavi sono separate per utente, gruppo e tipo di operazione. Versioni in conflitto ricevono 409; risorse invisibili 404; quote invalide 422.
 
-Importi in ingresso come stringhe decimali/espressioni, mai numeri floating point; importi in risposta come interi in centesimi per le valute supportate. I saldi sono raggruppati per pubblico esatto. Le quote di ogni versione bilanciano pagatori e totale; le revisioni precedenti restano immutate e il saldo usa solo la corrente. Un rimborso confermato influisce una volta soltanto.
+Importi in ingresso come stringhe decimali/espressioni, mai numeri floating point; importi in risposta come interi in unità minime ISO: 1 per JPY/KRW/VND, 100 per le valute a due cifre e 1000 per BHD/JOD/KWD. I saldi sono raggruppati per pubblico esatto. Le quote di ogni versione bilanciano pagatori e totale; le revisioni precedenti restano immutate e il saldo usa solo la corrente. Un rimborso confermato influisce una volta soltanto.
 
 La rivelazione con rimborsi riservati confermati richiede anteprima e consenso esplicito alla riconciliazione da parte di un gestore incluso nel pubblico. Il vecchio endpoint diretto resta bloccato per questo caso.
 
@@ -28,7 +28,7 @@ Paginazione, account API dedicati e policy di retention delle idempotency key so
 
 `items[].payers` consente di indicare i pagatori di ogni voce; stringa vuota = anticipo automatico sul resto. Non combinare pagatori per voce con `payers` globale; il formato globale precedente resta supportato. `GET /groups/{id}/expenses/{expense_id}` restituisce la bozza modificabile e conserva gli anticipi globali delle spese precedenti distribuendoli fra le voci senza cambiare il totale di alcuna persona.
 
-`PUT /groups/{id}/participants/{participant_id}`, `PUT /admin/users/{id}`, `GET/POST /groups/{id}/categories`. Le categorie non sono scoperte dalle spese segrete. `POST /groups/{id}/settlements/settle-suggestion` richiede Idempotency-Key e suggerimento corrente esatto; il manager può confermare per virtuali, i registrati confermano personalmente.
+`PUT /groups/{id}/participants/{participant_id}`, `PUT /admin/users/{id}`, `GET/POST /groups/{id}/categories`. Le categorie non sono scoperte dalle spese segrete. `GET /groups/{id}/category-icons` restituisce le icone personalizzate (oggetto vuoto se disattivate dall’installazione); `PUT /groups/{id}/category-icons` accetta `{name, icon}`, salva per il gruppo un simbolo consentito e richiede permesso di scrittura più feature attiva. `POST /groups/{id}/settlements/settle-suggestion` richiede Idempotency-Key e suggerimento corrente esatto; il manager può confermare per virtuali, i registrati confermano personalmente.
 
 ## Invito account + gruppo
 
@@ -48,11 +48,11 @@ Il token ha una concessione di registrazione e una di gruppo, consumate atomicam
 
 ## Valute e ripristino rimborsi
 
-- GET `/api/v1/currencies`: valute supportate (tutte a due decimali).
+- GET `/api/v1/currencies`: codici selezionabili. Le 20 valute legacy mantengono due decimali; il catalogo ISO aggiuntivo è nascosto e bloccato finché il superadmin non abilita `extended_currencies_enabled` (off di default). JPY/KRW/VND hanno 0 decimali; BHD/JOD/KWD 3. Cambi automatici non disponibili per una coppia possono essere inseriti manualmente.
 - GET `/api/v1/exchange-rate?base=USD&quote=EUR`: quotazione firmata con token, rate, date, source. Ultimo riferimento giornaliero BCE tramite Frankfurter v2; cache 1h. Errore 503 senza fallback obsoleto se fonte indisponibile, coppia validata prima della rete.
 - POST `/api/v1/currency-conversion`: `{amount,base,quote,token?,rate?}`. Calcolatore esatto per controvalore immediato; nessuna scrittura contabile.
 - ExpenseIn: campi opzionali `currency`, `exchange_token`, `exchange_rate`. Stessa unità minima per valute supportate. Valuta originale diversa da quella del gruppo richiede tasso. Anteprima restituisce `conversion`; resolved items conservano original_amount_minor e conversion. Nessuna conversione esterna ad ogni salvataggio: token acquisito prima, firmato e congelato.
-- PUT `/api/v1/groups/{id}/currency` con If-Match metadata_version e `{currency,exchange_token?,exchange_rate?}`. Solo owner/admin, gruppo attivo. Converte tutte le spese e i rimborsi in transazione; nessuna divulgazione dei dati riservati nel risultato. Arrotondamento per voce ai centesimi con allocazione riconciliata; revisioni precedenti conservate.
+- PUT `/api/v1/groups/{id}/currency` con If-Match metadata_version e `{currency,exchange_token?,exchange_rate?}`. Solo owner/admin, gruppo attivo. Converte tutte le spese e i rimborsi in transazione; nessuna divulgazione dei dati riservati nel risultato. Arrotondamento per voce all’unità minima ISO di destinazione con allocazione riconciliata; revisioni precedenti conservate.
 - POST `/api/v1/groups/{id}/settlements/{sid}/undo`: ripristino del debito relativo a rimborso confirmed; diventa cancelled, aggiunge evento, ripetibile senza doppio effetto. Solo ricevente o manager per destinatario virtuale. Un vecchio retry settle-transfer non può riattivare un rimborso annullato.
 - settle-suggestion e settle-transfer: normale membro deve essere destinatario, il debitore riceve 403. Registrazione manuale POST settlements rimane pending. Fingerprint trasferimenti include valuta per rifiutare suggerimenti precedenti al cambio valuta.
 
@@ -62,11 +62,12 @@ Il token ha una concessione di registrazione e una di gruppo, consumate atomicam
 
 ## Preferenza tema dell’account
 
-PUT `/api/v1/auth/preferences` con `{"theme":"light"}` oppure `{"theme":"dark"}`. Richiede sessione, gate e CSRF correnti; nessun identificatore account accettato nel corpo. Risponde con user_out aggiornato, incluso theme. GET auth/me e risposte login/passkey contengono la stessa preferenza. Default iniziale light; scelta condivisa da tutte le sessioni dello stesso account. Nessuna modifica a nome, ruoli, password o stato.
+PUT `/api/v1/auth/preferences` con `{"theme":"light"}`, `{"theme":"dark"}`, `{"theme":"sabb"}` o `{"theme":"bosco"}`. Richiede sessione, gate e CSRF correnti; nessun identificatore account accettato nel corpo. Risponde con user_out aggiornato, incluso theme. GET auth/me e risposte login/passkey contengono la stessa preferenza. I nuovi account iniziano Scuro; scelta condivisa da tutte le sessioni dello stesso account. Nessuna modifica a nome, ruoli, password o stato.
 
 ## Allegati, Smart e panoramica generale
 
-- GET `/api/v1/groups/{gid}/attachment-limits`: limiti non sensibili (file, numero, quota personale nel gruppo).
+- GET `/api/v1/groups/{gid}/attachment-limits`: limiti non sensibili e `ocr_enabled` (OCR opzionale, predefinito false; modificabile solo dal superadmin).
+- POST `/api/v1/groups/{gid}/attachments/{aid}/ocr`: estrae in modo sincrono testo/righe/possibile totale da JPEG, PNG o WebP visibili all’utente. Richiede politica globale attiva, accesso all’allegato e limite 5 richieste/5 minuti per utente; timeout 504, motore/file indisponibile 503, altri formati 415. Nessuna persistenza del risultato e nessuna creazione automatica di spesa.
 - GET/POST `/api/v1/groups/{gid}/{kind}/{target}/attachments`, kind expenses o settlements. POST corpo binario, X-Filename percent-encoded e Idempotency-Key; tipo reale validato dal contenuto. Risultato con ID, nome canonico, MIME, dimensione, anteprima e revisione.
 - GET `/groups/{gid}/attachments/{aid}/content`: download forzato application/octet-stream con filename UTF-8 e CSP sandbox; GET `/preview`: sola immagine JPEG ricodificata.
 - DELETE `/groups/{gid}/attachments/{aid}` e POST `.../{aid}/restore`: rimozione reversibile e ripristino autorizzati. Parent e pubblico verificati ad ogni operazione; file mancanti/danneggiati restituiscono 503.
@@ -137,3 +138,6 @@ GET /groups/{gid}/export?format=csv|json|pdf supporta q/start/end/category/tag/p
 ## Catalogo aggiornato
 
 Tutti i percorsi e metodi, inclusi bot, impostazioni operative e informazioni pubbliche: [api-reference.md](api-reference.md), generato dal codice. `/api/v1/project` espone soltanto versione, firma e recapiti pubblici configurati, senza dati degli account o segreti. Le proprietà delle richieste/risposte sono nello schema OpenAPI corrente, non in snapshot manuali.
+
+
+`PUT /admin/operations/policy` contiene gli interruttori globali `pwa_enabled`, `offline_data_enabled`, `themes_enabled`, `category_icons_enabled`, `ocr_enabled`, `extended_currencies_enabled`. Solo superadmin può cambiare questi campi; le altre politiche conservano i permessi correnti. Il backend mantiene i valori salvati quando un client precedente omette i nuovi campi. L’archivio offline effettivo richiede PWA attiva.

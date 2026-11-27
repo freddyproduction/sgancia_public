@@ -1,0 +1,144 @@
+[
+  {
+    "id": "accesso",
+    "title": "Connexion, adresse e-mail et récupération du compte",
+    "paragraphs": [
+      "Ouvrez l’adresse fournie par l’administrateur. Si le verrou d’installation est activé, saisissez sa clé ou utilisez la clé d’accès d’installation. Connectez-vous ensuite à votre compte avec votre mot de passe et, si cela est demandé, avec MFA, ou avec une clé d’accès personnelle. Ces deux clés d’accès ont des fonctions différentes.",
+      "L’inscription peut être ouverte, soumise à approbation, réservée aux invitations ou désactivée selon la politique globale. Pour vérifier votre adresse e-mail, demandez un message dans les paramètres du compte ; l’administrateur doit configurer SMTP. Les liens de vérification et de récupération expirent et ne peuvent être utilisés qu’une seule fois. Ne partagez jamais mots de passe, codes MFA, invitations ou clés.",
+      "Si vous perdez vos facteurs d’authentification, utilisez un code de récupération conservé dans un endroit privé. Un administrateur global peut réinitialiser les facteurs des autres utilisateurs, sauf ceux des superadministrateurs. Il n’existe pas de mots de passe universels.",
+      "La clé d’installation et la connexion au compte ont des durées distinctes, configurables par l’administrateur global. La déconnexion révoque la session du compte, mais conserve la clé d’installation vérifiée. À votre retour, vous accédez directement à la connexion tant que le verrou reste valide. Pour l’effacer, choisissez Oublier la clé d’installation dans le formulaire de connexion. L’option Session du navigateur utilise des cookies jusqu’à la fermeture du navigateur, avec une limite serveur de 30 jours ; la restauration de session du navigateur peut les conserver. Les durées s’appliquent aux nouvelles connexions et sont indépendantes de la confirmation d’identité requise pour les actions sensibles.",
+      "Vous pouvez recevoir un lien d’invitation à la plateforme partagée. Il permet plusieurs inscriptions jusqu’à son expiration ou jusqu’à ce que la limite d’utilisation soit atteinte. Ce n’est pas une invitation à un groupe et cela ne modifie pas le rôle d’un compte existant. Si une approbation est requise, attendez la confirmation."
+    ]
+  },
+  {
+    "id": "account",
+    "title": "Compte, apparence et moyens de paiement",
+    "paragraphs": [
+      "Dans Paramètres, modifiez votre nom, votre adresse e-mail et votre mot de passe, et gérez MFA, clés d’accès et sessions. Les actions sensibles exigent une confirmation récente de l’identité : si nécessaire, une boîte de dialogue demande le mot de passe du compte et MFA ou un code de récupération, si cette fonction est activée. Après vérification, revenez au formulaire et cliquez de nouveau sur le bouton d’action ; celle-ci n’est pas relancée automatiquement. Les thèmes Clair, Sombre, Sable et Forêt sont enregistrés dans votre compte et s’appliquent également à vos autres appareils.",
+      "Les nouveaux comptes utilisent le thème sombre par défaut ; vous pouvez le changer dans Apparence. Les préférences des comptes existants sont conservées. Le bouton de raccourci alterne entre Clair et Sombre, ou Sable et Forêt, tout en conservant la palette choisie. Dans Mon compte, choisissez une photo ou une icône pour le message d’accueil, le menu et les listes de membres du groupe. Les photos de compte, images de groupe et moyens de paiement sont prévisualisés avant l’enregistrement ; si une image dépasse 2 Mo, une compression vous sera proposée. Choisissez l’ajustement automatique ou un recadrage carré avec zoom et position, puis enregistrez le formulaire. L’original reste intact. Ajoutez vos moyens de paiement avec une description, des informations utiles et une image respectant les limites indiquées. Ce sont des informations pour recevoir de l’argent : Sgancia ne stocke pas de cartes pour effectuer des prélèvements et ne réalise pas de paiements. Vérifiez le destinataire et le montant avant d’utiliser des services externes."
+    ]
+  },
+  {
+    "id": "gruppi",
+    "title": "Groupes, rôles et invitations",
+    "paragraphs": [
+      "Créez un groupe avec un nom et une devise principale. Les paramètres du groupe comprennent sa description, son icône ou son image, ses membres, ses rôles, son état, ses invitations et sa corbeille. Le propriétaire dispose de tous les pouvoirs d’administration. Les administrateurs peuvent retirer des membres et des observateurs, rouvrir les groupes archivés et restaurer les groupes supprimés. Si un autre compte actif subsiste, le propriétaire doit transférer la propriété à un compte réel avant de partir. S’il ne reste que des participants virtuels, le propriétaire peut partir et le groupe est déplacé dans la corbeille ; ses données sont conservées et peuvent être restaurées. Le propriétaire et les administrateurs gèrent le groupe ; les membres modifient les dépenses qu’ils peuvent voir ; les observateurs peuvent uniquement les consulter. Le rôle d’administrateur global ne donne pas accès aux dépenses privées.",
+      "Vous pouvez ajouter des participants sans compte. Pour associer un compte ultérieurement, utilisez une invitation ou associez explicitement la personne existante : ne créez pas de doublon et ne faites pas d’association en vous fondant uniquement sur le nom. L’aperçu indique qui sera associé et quels soldes seront conservés.",
+      "Les invitations pour les nouveaux comptes, les codes pour les comptes existants et les liens invités sont des parcours distincts. Les liens invités sont en lecture seule et n’affichent que des informations publiques ; ils sont désactivés globalement par défaut. S’ils sont activés, ils peuvent être protégés par un mot de passe, une échéance et une limite d’utilisation. Partagez-les en privé.",
+      "Chaque groupe dispose de codes réutilisables et de liens directs pour les rôles de membre, observateur et administrateur dans Paramètres du groupe → Invitations et invités / Codes d’invitation. Les administrateurs peuvent voir et régénérer tous les codes ; les membres peuvent voir les codes de membre et d’observateur. Chaque code ne peut associer que des participants virtuels ayant le même rôle. Le code est renseigné à l’ouverture du lien, même après connexion. Pour le partager en dehors de votre réseau local, copiez le lien avec votre domaine public. Dans J’ai une invitation, rejoignez le groupe en tant que nouvelle personne ou associez votre compte existant à votre participant sans compte en conservant les dépenses et les soldes, puis choisissez votre nom dans le groupe. Partagez les codes en privé : ils peuvent associer des participants virtuels, mais ne permettent pas de s’inscrire sur la plateforme.",
+      "Amis permet une recherche par adresse e-mail exacte, l’envoi de demandes et la création de liens personnels révocables. Les administrateurs du groupe peuvent ajouter des amis confirmés dans Membres → Ajouter une personne.",
+      "La sauvegarde du groupe dans Gestion avancée inclut aussi les dépenses privées. Sa restauration crée une copie figée qui conserve les audiences et transforme les autres participants en participants virtuels. Toute personne disposant du fichier et de son mot de passe peut lire son contenu en dehors de l’application ; conservez-les séparément."
+    ]
+  },
+  {
+    "id": "spese",
+    "title": "Ajouter et modifier une dépense",
+    "paragraphs": [
+      "Choisissez Ajouter une dépense et saisissez un titre, une date, une catégorie et des notes. Ajoutez un ou plusieurs postes. Pour chaque poste, la case à côté d’un nom indique qui partage le coût ; l’étoile signale la personne qui a avancé l’argent. Plusieurs payeurs peuvent saisir leurs avances exactes ou répartir automatiquement le reste. Vous pouvez créer des catégories pour le groupe et choisir une icône parmi les symboles disponibles ; ce choix est partagé avec le groupe.",
+      "Choisissez des parts égales, des pourcentages, des montants exacts, des pondérations ou des quantités. Les champs de montant acceptent des expressions telles que 12,50 + 8,90 ou 100 * (1 - 20 %). Vérifiez toujours l’aperçu : les paiements et les parts doivent correspondre au total.",
+      "Exemple : Anna paie 60 EUR pour Anna, Luca et Bea à parts égales. La part de chacun est de 20 EUR ; Anna doit donc recevoir 40 EUR. Les centimes restants sont répartis de manière déterministe jusqu’à l’unité minimale de la devise.",
+      "Utilisez le crayon pour modifier et l’icône de corbeille pour supprimer. Vous pouvez retirer un poste dans le formulaire ; la suppression du dernier poste supprime toute la dépense. L’historique conserve les versions précédentes. Si quelqu’un a modifié la même dépense, rechargez la version actuelle avant de confirmer.",
+      "Sur mobile, chaque dépense propose des actions clairement nommées : Historique, Pièces jointes, Modèle, Dupliquer, Modifier et Supprimer. La visibilité apparaît pour les dépenses privées que vous pouvez modifier. Sur ordinateur, survolez les icônes pour lire leur description. Le bouton ? à côté de Dépenses explique chaque action, y compris sur téléphone ou au clavier, sans l’exécuter."
+    ]
+  },
+  {
+    "id": "riservate",
+    "title": "Dépenses privées et révélation",
+    "paragraphs": [
+      "Pour un cadeau ou une autre dépense privée, choisissez l’audience autorisée. L’auteur, les payeurs et les personnes incluses dans le partage doivent appartenir à cette audience. Les personnes exclues ne peuvent voir la dépense ni aucun indice dans les soldes, rapports ou notifications. Les responsables du groupe ne peuvent pas contourner l’audience.",
+      "Vous pouvez programmer ou effectuer une révélation si votre rôle le permet. Si un paiement privé a déjà été confirmé, utilisez l’aperçu de rapprochement et demandez un consentement explicite : les dettes payées ne peuvent pas simplement être déplacées entre différentes audiences. Après une restauration, les révélations programmées restent suspendues pour vérification.",
+      "Sgancia applique la confidentialité dans l’application. Le chiffrement de bout en bout entre les utilisateurs et l’administrateur du serveur n’est pas fourni."
+    ]
+  },
+  {
+    "id": "valute",
+    "title": "Devises et conversion",
+    "paragraphs": [
+      "Gérez la devise principale du groupe dans ses paramètres. Le sélecteur propose 20 devises historiques ; un superadministrateur peut activer d’autres devises ISO dans Administration et opérations → Politiques (fonction désactivée par défaut). JPY, KRW et VND n’ont pas de décimales ; BHD, JOD et KWD en ont trois. Pour une dépense dans une autre devise, sélectionnez sa devise d’origine et utilisez un taux automatique ou manuel. Le taux appliqué est enregistré avec la dépense. Les taux automatiques dépendent des devises prises en charge par le service et ne sont pas garantis comme étant des taux bancaires.",
+      "Les montants sont calculés et arrondis selon l’unité mineure ISO de chaque devise. Le changement de la devise principale du groupe nécessite un aperçu et une confirmation, car il convertit les soldes existants tout en conservant l’historique. Les devises restent séparées dans la vue d’ensemble : EUR et USD ne sont pas additionnés sans conversion explicite."
+    ]
+  },
+  {
+    "id": "saldi",
+    "title": "Avances, dettes et soldes Smart",
+    "paragraphs": [
+      "Dépenses du groupe comprend toutes les dépenses visibles par votre compte, y compris les dépenses privées auxquelles vous êtes autorisé à accéder. Vous avez payé indique ce que vous avez avancé. On vous doit et Vous devez affichent les montants encore dus ; ils peuvent différer de votre solde net.",
+      "Sélectionnez On vous doit pour voir qui devrait vous payer et confirmer ce que vous avez réellement reçu. Sélectionnez Vous devez pour voir les destinataires. La vue d’ensemble regroupe les personnes par compte ; les personnes sans compte portant le même nom restent distinctes. Le logiciel répartit une confirmation globale entre les groupes et vérifie les montants actuels.",
+      "Smart est activé par défaut pour chaque groupe et réduit les étapes de paiement dans les limites propres à chaque audience. Vous pouvez le désactiver dans les paramètres du groupe. Il ne modifie pas les sommes dues et ne transfère pas d’argent. Les audiences privées restent distinctes."
+    ]
+  },
+  {
+    "id": "rimborsi",
+    "title": "Règlements, remboursements et contestations",
+    "paragraphs": [
+      "Régler confirme que l’argent a réellement été reçu. Pour un membre ordinaire, seul le destinataire peut confirmer, pas la personne qui doit l’argent. Le payeur peut enregistrer une notification en attente ; les soldes changent lorsque le destinataire confirme. Les règles de délégation et de gestion s’appliquent aux personnes sans compte.",
+      "Dans Remboursements, consultez l’état, confirmez la réception ou contestez-la en indiquant un motif. Annuler un remboursement inverse une confirmation et réouvre la dette tout en conservant l’historique ; cela ne restitue pas d’argent sur un compte bancaire. La suppression d’une dépense n’efface pas un transfert déjà enregistré.",
+      "La contestation d’une dépense apparaît dans son historique. Les versions précédentes restent accessibles aux personnes autorisées."
+    ]
+  },
+  {
+    "id": "allegati",
+    "title": "Reçus, images et corbeille",
+    "paragraphs": [
+      "Joignez des photos ou des documents à une dépense ou à un paiement autorisé. Les formats pris en charge et les limites sont indiqués dans l’application et peuvent être configurés par un administrateur. Les images sont normalisées et les fichiers sont fournis après vérification des autorisations ; ils ne sont pas accessibles par des URL publiques permanentes.",
+      "Restaurez les dépenses et les groupes depuis leurs corbeilles respectives si votre rôle le permet. Les groupes archivés sont masqués par défaut : utilisez l’icône d’archive à côté de Vos groupes pour les afficher. La présence dans la corbeille ne signifie pas que les données ont été physiquement supprimées des sauvegardes."
+    ]
+  },
+  {
+    "id": "strumenti",
+    "title": "Modèles, dépenses récurrentes, recherche et rapports",
+    "paragraphs": [
+      "Dupliquez une dépense ou créez un modèle pour réutiliser ses postes. Les dépenses récurrentes nécessitent une configuration et une confirmation explicite ; elles sont suspendues après une restauration. Les avances sont des paiements distincts soumis à leurs propres règles : vérifiez toujours l’aperçu.",
+      "La recherche, les statistiques et la clôture des comptes proposent des filtres, graphiques, budgets, simulations et clôtures de groupe. Une simulation n’enregistre aucun paiement. L’import et l’export prennent en charge CSV et JSON, ainsi que les rapports PDF, selon les autorisations de l’audience. Avant l’import, vérifiez les correspondances entre participants, les répartitions et les informations de source afin d’éviter les doublons."
+    ]
+  },
+  {
+    "id": "notifiche",
+    "title": "Notifications et actualisation automatique",
+    "paragraphs": [
+      "Ouvrez la cloche dans la vue d’ensemble ou choisissez Notifications dans le menu. Le même centre est accessible dans Paramètres → Notifications → Afficher les notifications. Boîte de réception, Non lues, Archives et Corbeille vous permettent de gérer vos éléments ; les préférences restent dans Paramètres. Le centre affiche uniquement les événements que vous êtes autorisé à voir. Les archives et la corbeille suivent la durée de conservation. Réglez la fréquence, le fuseau horaire, la durée et les seuils pour votre compte ou un groupe. L’e-mail et Telegram sont facultatifs ; l’e-mail exige une adresse vérifiée et SMTP configuré. Les messages externes restent génériques et renvoient vers les informations protégées dans Sgancia.",
+      "L’application s’actualise après une modification et les autres clients se mettent à jour environ toutes les deux secondes tant que la page est visible. Les formulaires que vous avez déjà modifiés ne sont pas écrasés. En l’absence de réseau, vérifiez l’état avant de réessayer : une erreur de connexion ne signifie pas que la modification n’a pas été enregistrée."
+    ]
+  },
+  {
+    "id": "telegram",
+    "title": "Telegram sur votre compte",
+    "paragraphs": [
+      "L’administrateur active Telegram dans les paramètres globaux et enregistre ; aucun accès au terminal n’est nécessaire. Ouvrez le bot depuis la vue d’ensemble, envoyez /id, saisissez cet identifiant dans les paramètres de votre compte et créez un lien à usage unique valable cinq minutes. Seul votre identifiant peut terminer l’association dans une conversation privée.",
+      "L’accès aux dépenses privées et les notifications nécessitent des consentements distincts et sont désactivés par défaut. Utilisez /groups, /balances, /expense, /expenses, /trash, /photo, /reimbursements et /notifications. L’assistant affiche un aperçu à confirmer. Déconnectez-vous depuis le web ou envoyez /disconnect ; les commandes avancées ouvrent l’application web.",
+      "N’envoyez jamais au bot la clé globale, votre mot de passe ou vos codes MFA. Telegram est un service externe qui reçoit les données que vous autorisez. Les photos de reçus enregistrées par le bot peuvent ensuite être ouvertes dans Pièces jointes sur le web lorsqu’un superadministrateur a activé l’OCR local."
+    ]
+  },
+  {
+    "id": "admin",
+    "title": "Administrateurs et récupération de l’installation",
+    "paragraphs": [
+      "L’administrateur global gère les inscriptions, les rôles globaux, SMTP, la clé d’accès, les politiques, Telegram, les liens invités, l’audit et les sauvegardes. Un administrateur de groupe ne gère que son groupe. Le premier compte créé lors de l’initialisation est superadministrateur. Un autre superadministrateur peut attribuer ou révoquer ce rôle sans supprimer le compte ; le dernier superadministrateur est protégé. Les noms ne déterminent pas les privilèges.",
+      "Les sauvegardes automatiques et les liens invités sont désactivés par défaut ; les notifications externes et Telegram doivent être configurés. Conservez les clés de chiffrement et de récupération séparément du serveur. La restauration d’une archive .sgb nécessite les clés d’origine. Une archive .sgp nécessite son mot de passe, tandis que la clé du nouveau serveur autorise la configuration initiale.",
+      "Une restauration révoque les sessions, invitations et liens sensibles, et suspend les automatisations. Vérifiez les utilisateurs, soldes et tâches planifiées avant de les réactiver. Pour mettre à jour ou récupérer le service, suivez les guides opérationnels correspondant à la version installée.",
+      "Dans Inscriptions et invitations globales, choisissez le mode en vigueur et gérez les demandes en attente : Approuver active le compte ; Refuser le suspend sans le supprimer. Les invitations globales durent de 1 à 90 jours et disposent d’un état et de filtres. Renouveler conserve le même code ; Régénérer en crée un nouveau et révoque l’ancien ; Supprimer / révoquer l’invalide tout en conservant l’historique. Le lien n’est copié qu’à sa création ou à sa régénération et n’est jamais envoyé automatiquement par e-mail. Les invitations combinant compte et groupe restent dans le groupe.",
+      "Seuls les superadministrateurs attribuent les rôles globaux et choisissent les autorisations d’administration : comptes, inscriptions, SMTP, accès, politiques, invités, Telegram, sauvegardes, audit et sessions. Les nouveaux administrateurs ne reçoivent aucune autorisation supplémentaire. Une invitation peut proposer un rôle ; en mode approbation, il ne prend effet qu’après validation par un superadministrateur. Les attributions privilégiées exigent le mot de passe et MFA si cette fonction est activée. Révoquer un rôle ne supprime ni le compte ni ses soldes.",
+      "Les invitations partagées se créent dans Administration → Inscriptions et invitations globales : définissez leur durée et leur quota, puis renouvelez-les, révoquez-les ou régénérez-les manuellement ou automatiquement. Les superadministrateurs peuvent suspendre, réactiver et supprimer des comptes à tous les niveaux avec leur mot de passe et MFA ; le dernier superadministrateur actif et son propre compte sont protégés. La suppression anonymise le profil et conserve les dépenses partagées, en transférant la propriété ou en déplaçant les groupes dans la corbeille.",
+      "Les superadministrateurs peuvent télécharger une archive portable complète .sgp. Sur une destination vide, restaurez-la depuis la configuration initiale sans créer un autre compte administrateur. Utilisez SGANCIA_ENCRYPTION_KEY du nouveau serveur et le mot de passe de l’archive. Les paramètres globaux définissent si les sauvegardes de groupe sont autorisées et leurs limites.",
+      "Pour migrer : téléchargez une archive .sgp complète depuis la source, installez une version compatible sur une destination vide avec de nouvelles clés techniques, ouvrez Configurer l’installation → Restaurer ou migrer, puis indiquez SGANCIA_ENCRYPTION_KEY du nouveau serveur, l’archive et son mot de passe. Ne créez pas de compte administrateur au préalable. Après la récupération, utilisez la clé globale et les comptes d’origine, puis vérifiez les automatisations avant de les activer. Les fichiers .sgb utilisent la procédure de restauration du serveur, et non ce formulaire."
+    ]
+  },
+  {
+    "id": "stato",
+    "title": "Disponible, facultatif et planifié",
+    "paragraphs": [
+      "Disponible : comptes et sécurité, groupes et rôles, dépenses composées et privées, devises, soldes Smart, remboursements, pièces jointes, historique, import/export, statistiques, notifications et bot Telegram.",
+      "Facultatif ou à configurer : Telegram, SMTP et vérification des e-mails, notifications par e-mail, sauvegardes automatiques et contrôles de restauration, liens invités, dépenses récurrentes et révélations programmées. Certaines options relèvent de l’administrateur global ; d’autres de l’auteur ou des responsables du groupe.",
+      "La PWA installable conserve l’interface de l’application et les ressources statiques. La consultation hors ligne facultative et une file chiffrée pour les dépenses publiques sont disponibles. Un superadministrateur doit activer l’OCR local pour les images ; il suggère du texte et des montants modifiables et n’enregistre jamais une dépense automatiquement. Les PDF ne sont pas pris en charge. Des vérifications réelles restent à effectuer sur iOS, Android et ordinateur, les clés d’accès sur Mac/iPhone, SMTP et Telegram, un serveur Linux, HTTPS/proxy et la CI distante. Il s’agit d’une version de développement, pas d’une affirmation que la première version stable est prête.",
+      "Les sauvegardes portables des installations et des groupes, la restauration initiale et la personnalisation du stockage sont disponibles. Restent planifiés : le renforcement de la sécurité avec des tests d’attaque isolés ; l’étude du chiffrement de bout en bout (indisponible aujourd’hui) ; la connexion avec Google/GitHub en complément des comptes Sgancia. La gestion globale permet déjà plusieurs superadministrateurs, des rôles globaux dans les invitations et approbations, ainsi que des autorisations d’administrateur global. La feuille de route distingue les travaux planifiés des fonctions réellement disponibles."
+    ]
+  },
+  {
+    "id": "pwa",
+    "title": "Installer et mettre à jour Sgancia",
+    "paragraphs": [
+      "Installez la PWA depuis une origine sécurisée : HTTPS ou localhost. Sur iPhone/iPad, ouvrez Sgancia dans Safari, touchez Partager puis choisissez Sur l’écran d’accueil. Sur Mac et les navigateurs compatibles, choisissez Installer Sgancia ou l’option équivalente du menu.",
+      "Les mises à jour se téléchargent en arrière-plan et Sgancia affiche Mettre à jour maintenant lorsqu’elles sont prêtes. Dans Paramètres → Mon compte → Données hors ligne sur ce navigateur, choisissez les groupes et enregistrez uniquement les dépenses publiques, chiffrées avec un code hors ligne distinct d’au moins 12 caractères. Il est différent de votre mot de passe et ne peut pas être récupéré. Les dépenses privées et les pièces jointes sont exclues. Hors ligne, vous pouvez mettre en attente une dépense publique simple, répartie également avec un seul payeur ; les soldes ne changent qu’après les contrôles d’autorisation en ligne et la synchronisation. Les changements d’autorisation ne peuvent pas mettre à jour une copie déjà téléchargée lorsque l’appareil est hors ligne. Le service worker ne stocke pas les réponses de l’API."
+    ]
+  }
+]

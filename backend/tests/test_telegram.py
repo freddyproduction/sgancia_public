@@ -77,7 +77,7 @@ def test_wizard_multiple_items_exact_percent_and_payers(client,database):
  login(client);gid,ids=group(client);chat=configured(database);start_expense(chat)
  assert chat.state()['items'][0]['amount']=='12,50 + 7,50'
  chat.click('Aggiungi voce');chat.update('Voce due');chat.update('10');chat.click('Percentuali');chat.click('Carol');chat.click('Conferma selezione');chat.update('25');chat.update('75');chat.click('Bob');chat.click('Conferma selezione');chat.update('4');chat.update('6')
- chat.click('Controlla e conferma');assert '30.00 EUR' in chat.messages()[-1]
+ chat.click('Controlla e conferma');assert '30,00 EUR' in chat.messages()[-1]
  data=chat.click('Conferma e salva spesa')
  with database() as db:
   rows=list(db.scalars(select(Expense)));assert len(rows)==1 and rows[0].total==3000 and len(rows[0].items)==2
@@ -96,7 +96,7 @@ def test_secret_visibility_and_group_messages(client,database):
 def test_public_only_consent_and_delivery_rechecks(client,database,monkeypatch):
  login(client);gid,ids=group(client);chat=configured(database,private=False)
  eid=client.post(f'/api/v1/groups/{gid}/expenses',json=expense(ids,True),headers={'Idempotency-Key':'secret-scope'}).json()['id']
- chat.update('/saldi');chat.click('Weekend al mare');assert '0.00 EUR' in chat.messages()[-1]
+ chat.update('/saldi');chat.click('Weekend al mare');assert '0,00 EUR' in chat.messages()[-1]
  with database() as db:link=db.get(TelegramLink,'alice');link.allow_private=True;db.commit()
  chat.update('/saldi');chat.click('Weekend al mare')
  with database() as db:db.get(Participant,ids['alice']).active=False;db.commit()

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "accesso",
+    "title": "Sign-in, email and account recovery",
+    "paragraphs": [
+      "Open the address provided by the administrator. If the installation gate is enabled, enter its key or use the installation passkey. Then sign in to your account with your password and, if requested, MFA, or with a personal passkey. The two passkeys serve different purposes.",
+      "Registration can be open, approval-based, invite-only or disabled according to the global policy. To verify your email, request a message in Account settings; the administrator must configure SMTP. Verification and recovery links expire and can be used only once. Never share passwords, MFA codes, invitations or keys.",
+      "If you lose your factors, use a recovery code stored privately. A global admin can recover other users’ factors, except for superadmins. There are no universal passwords.",
+      "The installation key and account sign-in have separate durations, configurable by the global admin. Signing out revokes the account session but keeps the verified installation key. When you return, you go straight to sign-in while the gate remains valid. To clear it, choose Forget the installation key on the sign-in form. The Browser session option uses cookies until the browser closes, with a 30-day server limit; browser session restore may keep them. Durations apply to new sign-ins and are separate from identity confirmation for sensitive actions.",
+      "You may receive a shared platform invitation link. It allows multiple registrations until its expiry or usage limit. It is not a group invitation and does not change the role of an existing account. If approval is required, wait for confirmation."
+    ]
+  },
+  {
+    "id": "account",
+    "title": "Account, appearance and payment methods",
+    "paragraphs": [
+      "In Settings, edit your name, email and password, and manage MFA, passkeys and sessions. Sensitive actions require recent identity confirmation: when needed, a dialog asks for your account password and MFA or recovery code if enabled. After verification, return to the form and press the action button again; the action is not repeated automatically. Light, Dark, Sand and Forest themes are saved to your account and apply on your other devices too.",
+      "New accounts start with the dark theme; you can change it under Appearance. Existing account preferences stay the same. The shortcut button switches between Light and Dark or Sand and Forest while keeping your selected palette. Under My account, choose a photo or icon for your greeting, menu and group member lists. Account photos, group images and payment methods show a preview first: images over 2 MB prompt you to compress them. Choose automatic fit or a square crop with zoom and position, then save the form. The original remains unchanged. Add your payment methods with a description, useful details and an image within the stated limits. These are payment details for receiving money: Sgancia does not store cards for charges or make payments. Check the recipient and amount before using external services."
+    ]
+  },
+  {
+    "id": "gruppi",
+    "title": "Groups, roles and invitations",
+    "paragraphs": [
+      "Create a group with a name and main currency. Group settings cover its description, icon or image, members, roles, status, invitations and trash. The owner has all administrator powers. Admins can remove members and viewers, reopen archived groups and restore deleted groups. If another active account remains, the owner must transfer ownership to a real account before leaving. If only virtual participants remain, the owner can leave and the group moves to trash; its data is kept and it can be restored. The owner and group admins manage the group; members edit expenses they can see; viewers can only view. Being a global admin does not reveal private expenses.",
+      "You can add participants without accounts. To link an account later, use an invitation or explicitly link the existing person: do not create a duplicate or link people by name alone. The preview shows who will be linked and which balances will be kept.",
+      "Invitations for new accounts, codes for existing accounts and guest links are separate paths. Guest links are read-only and show public information only; they are disabled globally by default. If enabled, they can have a password, expiry and usage limit. Share them privately.",
+      "Each group has reusable codes and direct links for member, viewer and admin roles under Group settings → Invitations and guests / Invitation codes. Admins can see and regenerate all codes; members can see member and viewer codes. Each code can link only virtual participants with the same role. The code is filled in when the link opens, even after sign-in. Copy the link using your public domain if sharing it outside your LAN. Under I have an invitation, join as a new person or link your existing account to your account-less participant while keeping expenses and balances, then choose your name in the group. Share codes privately: they can link virtual participants but do not allow platform registration.",
+      "Friends provides exact-email search, requests and revocable personal links. Group admins can add confirmed friends under Members → Add person.",
+      "Group backup under Advanced management includes private expenses too. Restoring it creates a frozen copy that keeps audiences and makes other participants virtual. Anyone with the file and its password can read the contents outside the app, so store them separately."
+    ]
+  },
+  {
+    "id": "spese",
+    "title": "Add and edit an expense",
+    "paragraphs": [
+      "Choose Add expense and enter a title, date, category and notes. Add one or more items. For each item, the checkbox beside a name selects who shares the cost; the star marks who paid upfront. Multiple payers can enter exact advances or split the remainder automatically. You can create group categories and choose an icon for each from the available symbols; the choice is shared with the group.",
+      "Choose equal shares, percentages, exact amounts, weights or quantities. Amount fields accept expressions such as 12.50 + 8.90 or 100 * (1 - 20%). Always check the preview: payer amounts and shares must add up to the total.",
+      "Example: Anna pays 60 EUR for Anna, Luca and Bea in equal shares. Each share is 20 EUR, so Anna should receive 40 EUR. Remainders are distributed deterministically down to the currency’s smallest unit.",
+      "Use the pencil to edit and the trash icon to delete. You can remove an item in the form; removing the last item deletes the whole expense. The history keeps earlier revisions. If someone changed the same expense, reload the current version before confirming.",
+      "On mobile, each expense has clearly named actions: History, Attachments, Template, Duplicate, Edit and Delete. Visibility appears for private expenses you can edit. On a computer, hover over icons to read their descriptions. The ? button beside Expenses explains every action, including on a phone or with a keyboard, without running it."
+    ]
+  },
+  {
+    "id": "riservate",
+    "title": "Private expenses and reveal",
+    "paragraphs": [
+      "For a gift or another private expense, choose its authorized audience. The author, payers and people included in the shares must be in that audience. Excluded people cannot see the expense or clues in balances, reports or notifications. Group managers cannot bypass the audience.",
+      "You can schedule or perform a reveal if your role allows it. If a private payment has already been confirmed, use the reconciliation preview and explicit consent: paid debts cannot simply be moved between different audiences. After a restore, scheduled reveals stay paused for review.",
+      "Sgancia enforces privacy in the application. It does not provide end-to-end encryption between users and the server administrator."
+    ]
+  },
+  {
+    "id": "valute",
+    "title": "Currencies and conversion",
+    "paragraphs": [
+      "Manage the group’s main currency in its settings. The selector offers 20 legacy currencies; a superadmin can enable additional ISO currencies under Administration and operations → Policies (the feature is off by default). JPY, KRW and VND have no decimal places; BHD, JOD and KWD have three. For an expense in another currency, select its original currency and use an automatic or manual rate. The applied rate is saved with the expense. Automatic rates depend on the currencies covered by the service and are not guaranteed bank rates.",
+      "Amounts are calculated and rounded to each currency’s ISO minor unit. Changing the group’s main currency requires a preview and confirmation because it converts existing balances and preserves the history. Different currencies remain separate in the overview: EUR and USD are not added together without an explicit conversion."
+    ]
+  },
+  {
+    "id": "saldi",
+    "title": "Advances, debts and Smart balances",
+    "paragraphs": [
+      "Group expenses includes every expense visible to your account, including private expenses you are authorized to see. You paid shows what you covered. They owe you and You owe show amounts still outstanding; they may differ from your net balance.",
+      "Select They owe you to see who should pay you and confirm what you actually received. Select You owe to see the recipients. The overview combines groups by account; people without accounts who share a name remain separate. A combined confirmation is split across groups by the software, which checks the current amounts.",
+      "Smart is enabled by default per group and reduces payment steps within the limits of each audience. You can turn it off in group settings. It does not change amounts owed or transfer money. Different private audiences remain separate."
+    ]
+  },
+  {
+    "id": "rimborsi",
+    "title": "Settle up, reimbursements and disputes",
+    "paragraphs": [
+      "Settle up confirms that money was actually received. For an ordinary member, only the recipient can confirm it, not the person who owes the money. The payer can record a pending notice; balances change when the recipient confirms. Delegation and manager rules apply to people without accounts.",
+      "Under Reimbursements, check the status, confirm receipt or dispute it with a reason. Undo reimbursement reverses a confirmation and reopens the debt while keeping the history; it does not return money to a bank account. Deleting an expense does not delete a transfer already recorded.",
+      "An expense dispute appears in its history. Earlier revisions remain available to authorized people."
+    ]
+  },
+  {
+    "id": "allegati",
+    "title": "Receipts, images and trash",
+    "paragraphs": [
+      "Attach photos or documents to an expense or an authorized payment. Supported formats and limits are shown in the application and can be configured by an admin. Images are normalized and files are served after a permission check; they are not permanent public URLs.",
+      "Restore expenses and groups from their respective trash if your role allows it. Archived groups are hidden by default: use the archive icon beside Your groups to show them. Trash does not mean the data has been physically removed from backups."
+    ]
+  },
+  {
+    "id": "strumenti",
+    "title": "Templates, recurring expenses, search and reports",
+    "paragraphs": [
+      "Duplicate an expense or create a template to reuse its items. Recurring expenses require configuration and explicit confirmation; they are paused after a restore. Advances are separate payments with their own rules: always check the preview.",
+      "Search, statistics and closing the books offers filters, charts, budgets, simulations and group closure. A simulation does not record payments. Import/export supports CSV and JSON, and PDF reports, subject to your audience permissions. Before importing, check participant mappings, shares and source information to avoid duplicates."
+    ]
+  },
+  {
+    "id": "notifiche",
+    "title": "Notifications and automatic refresh",
+    "paragraphs": [
+      "Open the bell on the overview or choose Notifications in the menu. The same center is available under Settings → Notifications → Show notifications. Inbox, Unread, Archive and Trash let you manage your own items; preferences remain in Settings. The notification center shows only events you are authorized to see. Archive and trash follow the retention period. Set the frequency, time zone, duration and thresholds for your account or a group. Email and Telegram are optional; email requires a verified address and configured SMTP. External messages are generic and direct you to the protected information in Sgancia.",
+      "The app refreshes after a change, and other clients catch up about every two seconds while the page is visible. Forms you have already edited are not overwritten. If the network is unavailable, check the status before trying again: a connection error does not mean the change was not saved."
+    ]
+  },
+  {
+    "id": "telegram",
+    "title": "Telegram on your account",
+    "paragraphs": [
+      "The admin enables Telegram in global settings and saves; no terminal access is needed. Open the bot from the overview, send /id, enter that ID in your account settings and create a one-time link valid for five minutes. Only your ID can complete it in a private chat.",
+      "Private-expense access and notifications require separate consent and are off by default. Use /groups, /balances, /expense, /expenses, /trash, /photo, /reimbursements and /notifications. The wizard shows a preview for you to confirm. Disconnect from the web or send /disconnect; advanced commands open the web app.",
+      "Never send the global key, password or MFA codes to the bot. Telegram is an external service that receives the data you authorize. Receipt photos saved by the bot can later be opened under Attachments on the web when a superadmin has enabled local OCR."
+    ]
+  },
+  {
+    "id": "admin",
+    "title": "Administrators and installation recovery",
+    "paragraphs": [
+      "The global admin manages registrations, global roles, SMTP, the access key, policies, Telegram, guest links, audit and backups. A group admin manages only their group. The first account created during bootstrap is a superadmin. Another superadmin can grant or revoke this role without deleting the account; the last superadmin is protected. Names do not determine privileges.",
+      "Automatic backups and guest links are off by default; external notifications and Telegram need configuration. Keep encryption and recovery keys separately from the server. Restoring an .sgb archive requires the original keys. A .sgp archive requires its password, while the new server key authorizes initial setup.",
+      "A restore revokes sessions, invitations and sensitive links, and pauses automations. Check users, balances and schedules before enabling them again. Follow the operational guides for the installed version when updating or recovering the service.",
+      "Under Global registrations and invitations, choose the current mode and manage pending requests: Approve activates the account; Reject suspends it without deleting it. Global invitations have a duration of 1 to 90 days, a status and filters. Renew keeps the same code; Regenerate creates a new one and revokes the previous code; Remove / revoke invalidates it while preserving history. The link is copied only when created or regenerated and is never emailed automatically. Account + group invitations remain in the group.",
+      "Only superadmins assign global roles and choose admin permissions: accounts, registrations, SMTP, access, policies, guests, Telegram, backups, audit and sessions. New admins start with no extra permissions. An invitation can propose a role; in approval mode, it has no effect until a superadmin approves the request. Privileged assignments require a password and MFA if enabled. Revoking a role does not delete the account or its balances.",
+      "Shared invitations are created under Administration → Global registrations and invitations: set duration and quota, renew, revoke or regenerate manually or automatically. Superadmins can suspend, reactivate and delete accounts at every level with their password and MFA; the last active superadmin and their own account are protected. Deletion anonymizes the profile and keeps shared expenses, transferring ownership or moving groups to trash.",
+      "Superadmins can download a complete portable .sgp archive. On an empty destination, restore it from initial setup without creating another admin. Use the new server’s SGANCIA_ENCRYPTION_KEY and the archive password. Global settings control whether group backups are enabled and their limits.",
+      "To migrate: download a complete .sgp archive from the source, install a compatible version on an empty destination with new technical keys, open Configure installation → Restore or migrate, and provide the new server’s SGANCIA_ENCRYPTION_KEY, the archive and its password. Do not create an admin first. After recovery, use the original global key and accounts, and check automations before enabling them. .sgb files use the server restore procedure, not this form."
+    ]
+  },
+  {
+    "id": "stato",
+    "title": "Available, optional and planned",
+    "paragraphs": [
+      "Available: accounts and security, groups and roles, composed/private expenses, currencies, Smart balances, reimbursements, attachments, history, import/export, statistics, notifications and the Telegram bot.",
+      "Optional or needs configuration: Telegram, SMTP and email verification, email notifications, automatic backups and restore checks, guest links, recurring expenses and scheduled reveals. Some options belong to the global admin; others belong to the author or group managers.",
+      "The installable PWA keeps the app shell and static resources. Opt-in offline viewing and an encrypted queue for public expenses are available. A superadmin must enable local OCR for images; it suggests editable text and amounts and never saves an expense automatically. PDFs are not supported. Real-world checks remain for iOS/Android/desktop, Mac/iPhone passkeys, SMTP and Telegram, Linux server, HTTPS/proxy and remote CI. This is a development version, not a claim that the first stable release is ready.",
+      "Portable backups for installations and individual groups, initial restore and storage customization are available. Still planned: stronger security with isolated attack testing; research into end-to-end encryption (not available today); Google/GitHub sign-in as an addition to Sgancia accounts. Multiple superadmins, global roles in invitations/approvals and global admin permissions are available in global management. The roadmap distinguishes planned work from features that are actually available."
+    ]
+  },
+  {
+    "id": "pwa",
+    "title": "Install and update Sgancia",
+    "paragraphs": [
+      "Install the PWA from a secure origin: HTTPS or localhost. On iPhone/iPad, open Sgancia in Safari, tap Share and choose Add to Home Screen. On Mac and supported browsers, choose Install Sgancia or the equivalent menu item.",
+      "Updates download in the background and Sgancia shows Update now when they are ready. Under Settings → My account → Offline data on this browser, choose groups and save only public expenses, encrypted with a separate offline code of at least 12 characters. It is different from your password and cannot be recovered. Private expenses and attachments are excluded. Offline, you can queue a simple public expense split equally with one payer; balances change only after online permission checks and synchronization. Permission changes cannot update a copy already downloaded while the device is offline. API responses are not stored by the service worker."
+    ]
+  }
+]

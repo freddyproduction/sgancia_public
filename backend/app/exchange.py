@@ -6,13 +6,16 @@ import json
 import time
 import threading
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP, InvalidOperation
+from decimal import Decimal, InvalidOperation
 from urllib.request import urlopen
 from fastapi import APIRouter, Depends, HTTPException
 from .config import settings
 from .security import current
+from .db import get_db
 
-CURRENCIES = ('EUR','USD','GBP','CHF','CAD','AUD','NZD','SEK','NOK','DKK','PLN','CZK','HUF','RON','TRY','BRL','MXN','SGD','HKD','ZAR')
+LEGACY_CURRENCIES = ('EUR','USD','GBP','CHF','CAD','AUD','NZD','SEK','NOK','DKK','PLN','CZK','HUF','RON','TRY','BRL','MXN','SGD','HKD','ZAR')
+EXTENDED_CURRENCIES = ('AED','BHD','CNY','IDR','INR','JOD','JPY','KRW','KWD','SAR','THB','TWD','VND')
+CURRENCIES = LEGACY_CURRENCIES + EXTENDED_CURRENCIES
 router=APIRouter(prefix='/api/v1',tags=['Valute'])
 _cache={}
 _lock=threading.Lock()
@@ -21,10 +24,11 @@ def valid_currency(value):
     if value not in CURRENCIES:raise ValueError('Valuta non supportata')
     return value
 
-def rounded(value):
-    result=int(Decimal(value).quantize(Decimal('1'),rounding=ROUND_HALF_UP))
-    if not 0 <= result <= 10**12:raise ValueError('Importo convertito fuori limite')
-    return result
+def require_currency_features(db,*values):
+    if any(value not in LEGACY_CURRENCIES for value in values):
+        from .runtime_policy import feature_flags
+        if not feature_flags(db)['extended_currencies_enabled']:
+            raise ValueError('Le valute ISO aggiuntive sono disattivate dal superadmin')
 
 def rate_value(value):
     try: result=Decimal(value)
@@ -61,13 +65,16 @@ def fetch_rate(base,quote):
     return {'base':base,'quote':quote,'date':data['date'],'rate':str(rate_value(str(data['rate']))),'source':'Frankfurter / BCE'}
 
 @router.get('/currencies')
-def currencies(user=Depends(current)):return list(CURRENCIES)
+def currencies(user=Depends(current),db=Depends(get_db)):
+    from .runtime_policy import feature_flags
+    return list(CURRENCIES if feature_flags(db)['extended_currencies_enabled'] else LEGACY_CURRENCIES)
 
 @router.get('/exchange-rate')
-def exchange_rate(base:str,quote:str,user=Depends(current)):
+def exchange_rate(base:str,quote:str,user=Depends(current),db=Depends(get_db)):
     try:
         valid_currency(base);valid_currency(quote)
         if base==quote:raise ValueError('Scegli due valute differenti')
+        require_currency_features(db,base,quote)
     except ValueError as e:raise HTTPException(422,str(e)) from None
     try:
         with _lock:
@@ -96,7 +103,7 @@ def expense_rate(body,group_currency,stored=False):
 
 
 from pydantic import BaseModel,Field,ConfigDict
-from .money import minor
+from .money import minor, convert_minor
 
 class ConversionIn(BaseModel):
     model_config=ConfigDict(extra='forbid')
@@ -107,13 +114,14 @@ class ConversionIn(BaseModel):
     rate:str|None=Field(default=None,max_length=40)
 
 @router.post('/currency-conversion')
-def convert_amount(body:ConversionIn,user=Depends(current)):
+def convert_amount(body:ConversionIn,user=Depends(current),db=Depends(get_db)):
     try:
         valid_currency(body.base);valid_currency(body.quote)
+        require_currency_features(db,body.base,body.quote)
         # This read-only calculator accepts historic signed rates as a preview;
         # writing a new expense still requires a fresh quote.
         rate=rate_value(read_quote(body.token,body.base,body.quote,stored=True)['rate']) if body.token else rate_value(body.rate)
-        source=minor(body.amount)
+        source=minor(body.amount,body.base)
         if source<=0:raise ValueError('Inserisci un importo positivo')
-        return {'original':source,'converted':rounded(Decimal(source)*rate),'currency':body.quote}
+        return {'original':source,'converted':convert_minor(source,rate,body.base,body.quote),'currency':body.quote}
     except ValueError as e:raise HTTPException(422,str(e)) from None

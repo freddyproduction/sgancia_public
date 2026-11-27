@@ -7,7 +7,7 @@ Aggiornata: 4 novembre 2026 · **0.2.0-dev**. Le caselle completate indicano sof
 - [x] Account, MFA, passkey, verifica email, ruoli globali e superadmin fondatore.
 - [x] Gruppi, membri/virtuali, inviti con associazione esplicita, ruoli e archivio/cestino.
 - [x] Spese composte, più pagatori, sei modalità di divisione, storico e contestazioni.
-- [x] Riservate per pubblico, rivelazioni controllate, valute e conversione con anteprima.
+- [x] Riservate per pubblico, rivelazioni controllate, valute e conversione con anteprima. Le valute ISO aggiuntive (incluse unità a 0 e 3 decimali) sono opzionali e gestite dal superadmin; multilingua completa ancora da completare.
 - [x] Saldi Smart per gruppo e riepiloghi fra gruppi, rimborsi con conferma del ricevente.
 - [x] Allegati, modelli, ricorrenze, anticipi, filtri, statistiche, budget e simulazioni.
 - [x] Import/export CSV e JSON, report PDF con controllo della visibilità.
@@ -29,8 +29,8 @@ Aggiornata: 4 novembre 2026 · **0.2.0-dev**. Le caselle completate indicano sof
 
 ## In programma e verifiche aperte
 
-- [ ] PWA e offline completi (blocco 10): il manifest non basta a dichiararli disponibili.
-- [ ] OCR locale opzionale (blocco 12).
+- [ ] Completare le prove PWA su iOS/Android/desktop. Installazione e aggiornamenti guidati sono implementati; PWA e dati offline sono attivabili separatamente dal superadmin; l’archivio offline opt-in e la coda cifrata delle sole spese pubbliche hanno superato i test automatici. Le API restano escluse dalla cache del service worker.
+- [x] OCR locale opzionale per immagini ricevute, disattivato di default; PDF non supportati e conferma spesa sempre manuale (blocco 12).
 - [ ] Completamenti grafici e prove accessibilità su Safari/iPhone e VoiceOver.
 - [ ] Prove reali passkey Mac/iPhone, consegna SMTP, Telegram e webhook HTTPS.
 - [x] Repository GitHub privato e pubblico separati, con pubblicazione sorgenti selezionati.
@@ -46,7 +46,7 @@ I requisiti non ancora consegnati restano nel perimetro; le attività interne so
 - [x] Backup del singolo gruppo completo, compresi i contenuti riservati; ripristino in copia congelata con destinatari conservati e altri partecipanti virtuali, senza conflitti con l’originale. [Limiti](docs/backup-portabile.md).
 - [x] Backup portabili di installazione e gruppi, ripristino iniziale senza nuovo admin, nomi/limiti e sottocartelle automatiche; percorsi host tramite Compose. [Guida](docs/backup-portabile.md).
 - [ ] Rafforzamento della sicurezza con simulazioni di attacco su ambienti isolati, revisione accessi e dipendenze, recupero e documentazione dei limiti. Nessuna promessa di eliminare ogni vulnerabilità.
-- [ ] Studio della cifratura end-to-end per impedire anche al gestore del server di leggere i contenuti: modello chiavi/recupero/condivisione e compatibilità con calcoli, bot, report, ricerca e backup da progettare e approvare. **Non disponibile oggi: la privacy attuale è applicativa.**
+- [ ] **Futura, rinviata dall’utente il 26 novembre 2026:** rendere ciechi host e database mantenendo l’elaborazione delle spese. Valutare backend in ambiente hardware confidenziale (se hardware e catena di attestazione sono compatibili) oppure cifratura/elaborazione lato client. Compose e Super Admin non sostituiscono i requisiti hardware e l’attestazione; una cifratura solo a riposo non protegge l’host dal backend in esecuzione. Modello, compatibilità con calcoli, bot, OCR, report, ricerca e backup da progettare prima di riprendere. **Non disponibile oggi: la privacy attuale è applicativa.**
 - [ ] Accesso e registrazione Google e GitHub aggiuntivi, mantenendo account Sgancia, password/MFA/passkey, gate e policy invito/approvazione. Collegamenti espliciti senza fusione automatica per email; configurazione provider globale e test anti-replay.
 - [x] Più superadmin, ruolo negli inviti/approvazioni e permessi configurabili degli admin globali. Revoca del ruolo tra superadmin senza cancellare account e con protezione dell’ultimo: [guida](docs/ruoli-globali.md).
 

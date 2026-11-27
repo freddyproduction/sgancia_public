@@ -45,9 +45,12 @@ def groups(user=Depends(current), db=Depends(get_db)):
 @router.post('/groups', status_code=201)
 def create_group(body: GroupIn, user=Depends(current), db=Depends(get_db)):
     from .account_security import live_group_user
+    from .exchange import require_currency_features
     user=live_group_user(db,user)
     if not body.name.strip():
         raise HTTPException(422, 'Nome obbligatorio')
+    try:require_currency_features(db,body.currency)
+    except ValueError as error:raise HTTPException(403,str(error)) from None
     group = Group(name=body.name.strip(), currency=body.currency, owner_id=user.id)
     db.add(group)
     db.flush()
@@ -102,8 +105,11 @@ def add_participant(group_id: str, body: ParticipantIn, user=Depends(current), d
 
 
 def build_expense(db, group_id, body, actor, stored_quote=False, existing_people=None):
-    from .exchange import expense_rate,rounded
+    from .exchange import expense_rate,require_currency_features
+    from .money import decimal_amount, convert_minor
     group=db.get(Group,group_id)
+    source_currency=body.currency or group.currency
+    if source_currency!=group.currency:require_currency_features(db,source_currency)
     rate,conversion=expense_rate(body,group.currency,stored_quote)
     if not body.title.strip():
         raise ValueError('Titolo obbligatorio')
@@ -118,20 +124,20 @@ def build_expense(db, group_id, body, actor, stored_quote=False, existing_people
     per_item = any(item.payers is not None for item in body.items)
     if per_item and (body.payers or any(item.payers is None for item in body.items)):
         raise ValueError('Specifica i pagatori per ogni voce, senza duplicarli a livello della spesa')
-    paid = defaultdict(int) if per_item else {key: minor(value) for key, value in body.payers.items()}
+    paid = defaultdict(int) if per_item else {key: minor(value,source_currency) for key, value in body.payers.items()}
     if not per_item and (not paid or not set(paid) <= allowed or any(value <= 0 for value in paid.values())):
         raise ValueError('Scegli almeno un pagatore incluso nel pubblico e indica quanto ha pagato')
     owed = defaultdict(int)
     items = []
     for item in body.items:
-        total = minor(item.amount)
+        total = minor(item.amount,source_currency)
         if not set(item.shares) <= allowed:
             raise ValueError('Una quota appartiene a una persona esclusa dal pubblico: rimuovila dalla divisione')
         item_paid = None
         if per_item:
             if not item.payers or not set(item.payers) <= allowed:
                 raise ValueError('Scegli con la stella almeno un pagatore visibile per ogni voce')
-            fixed = {p: minor(value) for p, value in item.payers.items() if value.strip()}
+            fixed = {p: minor(value,source_currency) for p, value in item.payers.items() if value.strip()}
             automatic = {p: '1' for p, value in item.payers.items() if not value.strip()}
             remainder = total - sum(fixed.values())
             if total <= 0 or any(value < 0 for value in fixed.values()) or remainder < 0:
@@ -144,7 +150,7 @@ def build_expense(db, group_id, body, actor, stored_quote=False, existing_people
             for person, value in item_paid.items():
                 paid[person] += value
         if item.mode == 'exact':
-            shares = {key: minor(value) for key, value in item.shares.items()}
+            shares = {key: minor(value,source_currency) for key, value in item.shares.items()}
             if total <= 0 or any(v < 0 for v in shares.values()) or sum(shares.values()) != total:
                 raise ValueError('Le quote personalizzate non coincidono con il totale')
         else:
@@ -154,7 +160,7 @@ def build_expense(db, group_id, body, actor, stored_quote=False, existing_people
             shares = allocate(total, weights, body.allocation_order)
         for key, value in shares.items():
             owed[key] += value
-        resolved = {'title': item.title, 'amount_minor': total, 'expression': item.amount if body.remember_expressions else f'{Decimal(total)/100:.2f}', 'mode': item.mode, 'shares': shares}
+        resolved = {'title': item.title, 'amount_minor': total, 'expression': item.amount if body.remember_expressions else decimal_amount(total,source_currency), 'mode': item.mode, 'shares': shares}
         if item_paid is not None:
             resolved['payers'] = item_paid
         items.append(resolved)
@@ -166,8 +172,8 @@ def build_expense(db, group_id, body, actor, stored_quote=False, existing_people
         paid=defaultdict(int);owed=defaultdict(int)
         for item in items:
             source_total=item['amount_minor']
-            target=rounded(Decimal(source_total)*rate)
-            if target<=0:raise ValueError('Una voce convertita è inferiore a un centesimo')
+            target=convert_minor(source_total,rate,source_currency,group.currency)
+            if target<=0:raise ValueError('Una voce convertita è inferiore all’unità minima della valuta')
             item['original_amount_minor']=source_total;item['conversion']=conversion
             item['amount_minor']=target
             item['shares']=allocate(target,{k:str(v) for k,v in item['shares'].items()},body.allocation_order)
@@ -184,8 +190,9 @@ def build_expense(db, group_id, body, actor, stored_quote=False, existing_people
 @router.post('/calculator')
 def calculator(body: ExpressionIn, user=Depends(current)):
     try:
-        value = minor(body.expression)
-        return {'minor': value, 'formatted': f'{Decimal(value) / 100:.2f}'}
+        value = minor(body.expression,body.currency)
+        from .money import decimal_amount
+        return {'minor': value, 'formatted': decimal_amount(value,body.currency)}
     except ValueError as e:
         raise HTTPException(422, str(e)) from None
 
@@ -232,7 +239,7 @@ def record_expense(group_id,body,idempotency_key,user,db,commit=True):
     db.flush()
     for person in set(data['paid']) | set(data['owed']):
         db.add(Entry(group_id=group_id, expense_id=expense.id, participant_id=person, paid=data['paid'].get(person, 0), owed=data['owed'].get(person, 0)))
-    db.add(ExpenseRevision(expense_id=expense.id, version=1, actor_id=user.id, snapshot=expense_snapshot(body)))
+    db.add(ExpenseRevision(expense_id=expense.id, version=1, actor_id=user.id, snapshot=expense_snapshot(body,db.get(Group,group_id).currency)))
     result = {'id': expense.id, 'total': expense.total, 'version': expense.version}
     db.add(Idempotency(key=key, user_id=user.id, request_hash=request_hash, response=result))
     # No secret expense identifiers/titles in the generic audit feed.

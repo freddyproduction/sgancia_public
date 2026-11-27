@@ -4,6 +4,8 @@ Da Impostazioni → Amministrazione e operatività, riservato agli amministrator
 
 ## Politiche
 
+Il superadmin controlla qui gli interruttori PWA, archivio offline cifrato, temi account, icone personalizzate per categoria, OCR e valute ISO aggiuntive (spente inizialmente). OCR è disattivato per default. Il runtime Docker include Tesseract con lingue italiana e inglese; il testo è elaborato nel container, senza un servizio remoto. È disponibile soltanto per JPEG, PNG e WebP e resta una funzione facoltativa basata su suggerimenti da correggere. Spegnere una funzione blocca anche le API pertinenti; preferenze e cifrati già salvati restano sul dispositivo/server e non sono cancellati dal toggle.
+
 Durata delle nuove sessioni (1–168 ore), email verificata ai nuovi accessi, abilitazione upload e limiti per file/account nel gruppo/numero allegati, scadenza inviti, limiti nuovi link ospiti e conservazione audit. I valori iniziali ereditano i limiti dell’ambiente; il salvataggio crea override nel database senza scrivere `.env`. Le sessioni e gli inviti già emessi mantengono la propria scadenza. Ridurre una quota non elimina file o cronologia. La richiesta di email verificata è consentita solo dopo avere configurato SMTP e verificato l’email dell’operatore; con credenziali corrette viene offerto il percorso di verifica ai nuovi accessi non verificati.
 
 Revoca altre sessioni conserva quella corrente; un amministratore normale non revoca le sessioni del superadmin. L’interruttore della chiave globale e quello ospiti restano controlli separati. Audit 0 significa nessuna eliminazione automatica; se attivata la retention deve essere almeno 7 giorni. Vengono eliminati solo eventi audit, mai ledger/revisioni finanziarie.
@@ -16,7 +18,7 @@ L’audit web mostra gli ultimi 100 eventi di installazione/account/sicurezza, s
 
 ## Backup e prove periodiche
 
-Nuovi servizi Compose `backup-init` e `backup`, nessuna porta aggiuntiva. Il processo web non monta gli archivi e non dispone del socket Docker. Il servizio backup può leggere gli allegati e scrivere solo la cartella riservata `backups/automatic`; le chiavi restano nell’ambiente del container.
+Nuovi servizi Compose `backup-init` e `backup`, nessuna porta aggiuntiva. Il processo web non monta gli archivi e non dispone del socket Docker. Il servizio backup può leggere gli allegati e scrivere solo la cartella riservata `${SGANCIA_BACKUP_DIR}/automatic` (predefinita `backups/automatic`); le chiavi restano nell’ambiente del container.
 
 Pianificazione inizialmente disattivata. Intervalli 1–168 ore, scadenze allineate UTC, prima esecuzione alla prossima scadenza dopo il salvataggio; controlli circa ogni minuto. Sono recuperati i lavori interrotti e deduplicati quelli dello stesso intervallo. Il lock di processo impedisce due backup contemporanei. Creazione manuale dal pannello richiede conferma e usa lo stesso servizio.
 

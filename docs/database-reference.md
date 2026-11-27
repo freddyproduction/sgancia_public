@@ -70,6 +70,7 @@ Generato dai modelli SQLAlchemy; le migrazioni restano la fonte per vincoli SQL 
 | group_id | VARCHAR(36) | no | groups.id |
 | name | VARCHAR(60) | no |  |
 | name_key | VARCHAR(180) | no |  |
+| icon | VARCHAR(16) | sì |  |
 
 ## currency_changes
 
@@ -672,6 +673,7 @@ Generato dai modelli SQLAlchemy; le migrazioni restano la fonte per vincoli SQL 
 | avatar_icon | VARCHAR(16) | no |  |
 | avatar_version | INTEGER | no |  |
 | theme | VARCHAR(5) | no |  |
+| locale | VARCHAR(5) | no |  |
 | email_verified | BOOLEAN | no |  |
 | auth_version | INTEGER | no |  |
 | totp_secret | VARCHAR(512) | sì |  |

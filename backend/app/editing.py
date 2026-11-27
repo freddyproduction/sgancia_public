@@ -1,4 +1,3 @@
-from decimal import Decimal
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import Field, field_validator
@@ -26,6 +25,11 @@ class CategoryIn(Strict):
         return value
 
 
+class CategoryIconIn(Strict):
+    name: str = Field(min_length=1, max_length=60)
+    icon: Literal['🧾', '🍽️', '✈️', '🏠', '🛒', '🎁', '🎉', '🚗', '💊', '🐾', '🎓', '⚽', '💡', '🧰', '🌿']
+
+
 class PersonUpdate(Strict):
     name: str = Field(min_length=1, max_length=100)
     role: Literal['owner', 'admin', 'member', 'viewer']
@@ -48,6 +52,42 @@ def categories(group_id: str, user=Depends(current), db=Depends(get_db)):
     # Do not discover category names from secret expenses.
     custom = list(db.scalars(select(Category.name).where(Category.group_id == group_id).order_by(Category.name)))
     return list(dict.fromkeys(DEFAULT_CATEGORIES + custom))
+
+
+@router.get('/groups/{group_id}/category-icons')
+def category_icons(group_id: str, user=Depends(current), db=Depends(get_db)):
+    membership(db, group_id, user)
+    from .runtime_policy import feature_flags
+    if not feature_flags(db)['category_icons_enabled']:return {}
+    rows = db.scalars(select(Category).where(Category.group_id == group_id, Category.icon.is_not(None)))
+    return {row.name: row.icon for row in rows}
+
+
+@router.put('/groups/{group_id}/category-icons')
+def set_category_icon(group_id: str, body: CategoryIconIn, user=Depends(current), db=Depends(get_db)):
+    membership(db, group_id, user, write=True)
+    from .runtime_policy import feature_flags
+    if not feature_flags(db)['category_icons_enabled']:raise HTTPException(403,'Le icone personalizzate sono disattivate dal superadmin')
+    name = ' '.join(body.name.split())
+    key = name.casefold()
+    if not name or len(name) > 60:
+        raise HTTPException(422, 'Categoria non valida')
+    default_name = next((c for c in DEFAULT_CATEGORIES if c.casefold() == key), None)
+    if default_name is not None:
+        name = default_name
+        key = name.casefold()
+    if default_name is None:
+        row = db.scalar(select(Category).where(Category.group_id == group_id, Category.name_key == key).with_for_update())
+        if row is None:
+            raise HTTPException(404, 'Categoria non trovata')
+    else:
+        row = db.scalar(select(Category).where(Category.group_id == group_id, Category.name_key == key).with_for_update())
+        if row is None:
+            row = Category(group_id=group_id, name=name, name_key=key)
+            db.add(row)
+    row.icon = body.icon
+    db.commit()
+    return {'name': row.name, 'icon': row.icon}
 
 
 @router.post('/groups/{group_id}/categories', status_code=201)
@@ -141,18 +181,19 @@ def expense_draft(group_id: str, expense_id: str, user=Depends(current), db=Depe
     # advances to item rows without changing ANY person's paid total.
     if not all(i.get('payers') is not None for i in draft['items']):
         available = {e.participant_id: e.paid for e in db.scalars(select(Entry).where(Entry.expense_id == expense.id, Entry.revision == expense.version)) if e.paid > 0}
-        if draft.get('currency') and draft['currency']!=db.get(Group,group_id).currency:
+        source_currency=draft.get('currency') or db.get(Group,group_id).currency
+        if source_currency!=db.get(Group,group_id).currency:
             from .money import minor
-            available={k:minor(v) for k,v in draft['payers'].items()}
+            available={k:minor(v,source_currency) for k,v in draft['payers'].items()}
         new_items = []
         for original, resolved in zip(draft['items'], expense.items):
-            from .money import minor
-            left = minor(original['amount'])
+            from .money import minor,decimal_amount
+            left = minor(original['amount'],source_currency)
             paid = {}
             for person in sorted(available):
                 amount = min(left, available[person])
                 if amount:
-                    paid[person] = format(Decimal(amount) / 100, '.2f')
+                    paid[person] = decimal_amount(amount,source_currency)
                     available[person] -= amount
                     left -= amount
             if left:

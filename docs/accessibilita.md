@@ -8,6 +8,7 @@ Aggiunti salto al contenuto/modulo di accesso, nome della navigazione, titolo pa
 
 - 23 viste automatiche con axe-core: accesso, panoramica, gruppo, modifica spesa, impostazioni gruppo, notifiche/preferenze, statistiche/budget, import/export, strumenti, editor annidato e account anche con sezioni aperte. Nessuna violazione rilevata nei tag WCAG A/AA e best-practice analizzati.
 - Larghezze 320, 390, 768 e 1280 CSS px, temi chiaro/scuro, testo al 200% su account e modulo spesa mobile: nessun overflow orizzontale della pagina nelle viste provate.
+- 26 novembre 2026, QA multilingua con Chrome e API simulate: axe-core su impostazioni lingua in IT/EN/ES/FR, impostazioni a 390 px e home FR; zero violazioni nei tag WCAG 2.1 A/AA/best-practice e nessun overflow. Verifica limitata alle viste indicate, non all’intero prodotto.
 - Regressioni da tastiera: apertura con Invio, Tab ripetuto senza passare allo sfondo, Escape chiude soltanto la finestra superiore, focus ripristinato al comando di apertura.
 - Chrome installato sul Mac, distinto dalla prova headless: accesso QA, navigazione, apertura popup da tastiera, albero accessibile con titolo/campi, Escape e ritorno del focus verificati.
 - 11 test frontend superati e build riuscita. Strumenti esclusivamente di sviluppo; nessun dato reale usato.

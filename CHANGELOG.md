@@ -2,6 +2,16 @@
 
 ## Aggiornamenti novembre 2026
 
+- Localizzazione italiano/inglese/spagnolo/francese disponibile dal pannello Super Admin (spenta per default), con preferenza account sincronizzata, guide tradotte, cataloghi caricati a richiesta e verifica Compose browser su impostazioni, home, gruppo/spese e guida per tutte le lingue. La scelta si salva solo dopo il caricamento del catalogo; un errore non modifica la preferenza.
+
+- OCR locale facoltativo per ricevute JPG/PNG/WebP, controllato dal superadmin, con suggerimenti correggibili e salvataggio solo dopo conferma manuale. Interruttori superadmin per PWA, archivio offline cifrato, temi account, icone categoria, OCR e valute ISO aggiuntive.
+
+- Temi account Chiaro, Scuro, Sabbia e Bosco; palette salvate e sincronizzate tra dispositivi.
+- Icone per categoria condivise nel gruppo, con simboli predefiniti e scelta personalizzabile dall’editor spese.
+- PWA installabile con aggiornamenti guidati e shell statica offline; nessun dato API salvato nel service worker. Consultazione opt-in cifrata su gruppi/spese pubbliche selezionati, coda offline delle spese semplici e revisione conflitti online.
+- Valute ISO principali aggiuntive con precisione 0/3 decimali, conversioni fra scale diverse e attivazione off di default dal superadmin.
+- Percorsi persistenti Compose configurabili da `.env`.
+
 - Amici con richieste, link personali revocabili e inserimento nei gruppi.
 - Backup portabili cifrati di installazione e gruppi, recupero iniziale senza nuovo admin e parametri configurabili.
 - Copie dei gruppi con storico completo e destinatari privati conservati; automatismi sospesi al recupero.

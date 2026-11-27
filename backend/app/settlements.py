@@ -66,7 +66,7 @@ def create_payment(db,group_id,body,idempotency_key,user,commit=True):
     if not allowed<=people or body.sender not in allowed or body.recipient not in allowed or body.sender==body.recipient:
         raise HTTPException(422,'Partecipanti o pubblico non validi')
     try:
-        value=minor(body.amount)
+        value=minor(body.amount,group.currency)
         if value<=0: raise ValueError()
     except ValueError:
         raise HTTPException(422,'Importo non valido') from None
@@ -135,7 +135,7 @@ def record_suggestion(db,group_id,body,idempotency_key,user,commit=True):
     if prior:
         if prior.request_hash!=body_hash:raise HTTPException(409,'Chiave già usata per altri dati')
         return prior.response
-    try:value=minor(body.amount)
+    try:value=minor(body.amount,group.currency)
     except ValueError as error:raise HTTPException(422,str(error)) from None
     same_scope=lambda value:set(value or [])==set(audience or []) and (value is None)==(audience is None)
     scope=next((s for s in balances(group_id,user,db) if same_scope(s['audience'])),None)

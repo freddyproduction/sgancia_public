@@ -10,13 +10,13 @@ Configurare `SGANCIA_BACKUP_KEY` con una chiave casuale base64 di 32 byte, diver
 scripts/backup.sh
 ```
 
-Il backup usa `pg_dump -Fc`, aggiunge i file immutabili riferiti dai metadati e cifra il bundle a blocchi autenticati AES-256-GCM con sequenza e record finale e viene pubblicato con rinomina solo se tutta la pipeline riesce. File in `backups/`, permessi privati e esclusione da Git. I file incompleti non sono backup validi. Eseguire copie su un supporto distinto e definire retention secondo l’installazione.
+Il backup usa `pg_dump -Fc`, aggiunge i file immutabili riferiti dai metadati e cifra il bundle a blocchi autenticati AES-256-GCM con sequenza e record finale e viene pubblicato con rinomina solo se tutta la pipeline riesce. File nella cartella configurata da `SGANCIA_BACKUP_DIR` (predefinita `backups/`), permessi privati e esclusione da Git. Lo script legge il percorso host risolto dal Compose, quindi usa la stessa destinazione del pannello. I file incompleti non sono backup validi. Eseguire copie su un supporto distinto e definire retention secondo l’installazione.
 
 Ripristino: prima fare una copia di sicurezza dello stato attuale. Il comando sostituisce lo schema/dati del database corrente e richiede conferma esplicita tramite argomento.
 
 ```sh
 docker compose stop api mail worker backup telegram
-scripts/restore.sh backups/NOME.sgb --confirm-restore
+scripts/restore.sh /percorso/archivi/NOME.sgb --confirm-restore
 docker compose run --rm --no-deps migrate
 docker compose start api mail worker backup telegram
 ```
@@ -45,7 +45,7 @@ Dal blocco 07 tutti i link ospite ripristinati vengono revocati, per impedire ch
 
 ## Backup pianificati e recupero periodico (blocco 14)
 
-Il pannello globale controlla il servizio `backup`, inizialmente senza pianificazione attiva. Gli archivi web/periodici sono in `backups/automatic`; il servizio `backup-init` prepara solo questa directory riservata. I backup CLI restano nella cartella principale e non sono soggetti alla retention del servizio. Dettagli, esportazione, integrità e prove complete nel database temporaneo sono in `operativita.md`.
+Il pannello globale controlla il servizio `backup`, inizialmente senza pianificazione attiva. Gli archivi web/periodici sono in `${SGANCIA_BACKUP_DIR}/automatic` (predefinita `backups/automatic`); il servizio `backup-init` prepara solo questa directory riservata. I backup CLI restano nella cartella principale e non sono soggetti alla retention del servizio. Dettagli, esportazione, integrità e prove complete nel database temporaneo sono in `operativita.md`.
 
 La prova periodica non richiama lo script di ripristino sul database corrente: crea una copia separata e la elimina dopo aver verificato DB, ledger e allegati. Lo script di ripristino dell’installazione, invece, è deliberatamente distruttivo e richiede backup corrente, servizi fermi (incluso backup), codice compatibile e conferma esplicita. API/worker/email non vengono avviati nella copia di prova.
 

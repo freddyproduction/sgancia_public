@@ -159,3 +159,36 @@ def test_registration_invite_loses_creation_power_with_global_role(client,databa
     with TestClient(app,base_url='http://localhost:8088') as fresh:
         assert fresh.post('/api/v1/auth/gate',json={'key':'gate-secret-long-enough'}).status_code==200
         result=fresh.post('/api/v1/auth/register',json={'email':'newcomer@example.org','name':'Newcomer','password':'password-very-long','invite':code});assert result.status_code==403,result.text
+
+
+def test_ocr_toggle_is_superadmin_only(client,database):
+    with database() as db:
+        db.get(Instance,1).superadmin_id='alice'
+        db.get(User,'alice').superadmin=True
+        bob=db.get(User,'bob');bob.admin=True;bob.admin_permissions=['policy']
+        db.commit()
+    login(client)
+    with TestClient(app,base_url='http://localhost:8088') as delegated:
+        login(delegated,'bob')
+        for key in ('pwa_enabled','offline_data_enabled','themes_enabled','category_icons_enabled','ocr_enabled','extended_currencies_enabled','localization_enabled'):
+            current=delegated.get('/api/v1/admin/operations/policy').json()
+            assert save(delegated,**{key:not current[key]}).status_code==403
+        assert save(delegated,session_hours=23).status_code==200
+    for key in ('pwa_enabled','offline_data_enabled','themes_enabled','category_icons_enabled','ocr_enabled','extended_currencies_enabled','localization_enabled'):
+        current=client.get('/api/v1/admin/operations/policy').json()
+        assert save(client,**{key:not current[key]}).status_code==200
+        current=client.get('/api/v1/admin/operations/policy').json()
+        assert save(client,**{key:not current[key]}).status_code==200
+
+
+def test_older_policy_client_does_not_reenable_feature_switches(client,database):
+    login(client)
+    with database() as db:
+        db.get(Instance,1).runtime_policy={'pwa_enabled':False,'offline_data_enabled':False,'themes_enabled':False,'category_icons_enabled':False,'ocr_enabled':False}
+        db.commit()
+    legacy=client.get('/api/v1/admin/operations/policy').json()
+    for key in ('pwa_enabled','offline_data_enabled','themes_enabled','category_icons_enabled','ocr_enabled','extended_currencies_enabled','localization_enabled'):
+        legacy.pop(key)
+    assert client.put('/api/v1/admin/operations/policy',json=legacy).status_code==200
+    flags=client.get('/api/v1/auth/features').json()
+    assert not any(flags.values())

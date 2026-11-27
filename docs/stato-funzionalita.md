@@ -1,25 +1,30 @@
-# Stato delle funzionalità — 3 novembre 2026
+# Stato delle funzionalità — aggiornamento 27 novembre 2026
+
+Aggiornamento PWA e storage: installazione e aggiornamento guidato implementati; il service worker conserva soltanto shell e asset statici, nessuna risposta API. La consultazione offline opt-in usa uno storage separato cifrato, solo gruppi scelti e spese pubbliche, più coda/sincronizzazione con revisione dei conflitti. Le prove su dispositivi reali restano aperte. Docker Compose consente di personalizzare SGANCIA_DATA_DIR e SGANCIA_BACKUP_DIR; migrazione descritta in installazione.md#percorsi-dei-dati-e-migrazione.
+
 
 Il nucleo è eseguibile e verificato; il perimetro del primo prompt resta interamente approvato e viene consegnato progressivamente. Versione ancora di sviluppo. Avanzamento pubblico: [roadmap](../ROADMAP.md); consegna backup e Amici nella [checklist blocco 17](blocco-17-stato.md).
 
 | Area | Stato verificato | Ancora da completare |
 |---|---|---|
 | Runtime | Compose PostgreSQL, API/React, migrazioni, storage, worker mail e ricorrenze | Bot e servizi opzionali futuri |
-| Login e account | Gate, Argon2id, sessioni, CSRF/origini, tema per account, cambio/recupero password, verifica email | Prova consegna con SMTP reale configurato dal titolare |
+| Login e account | Gate, Argon2id, sessioni, CSRF/origini, temi Chiaro/Scuro/Sabbia/Bosco salvati per account, cambio/recupero password, verifica email | Prova consegna con SMTP reale configurato dal titolare |
 | MFA/passkey | TOTP/recovery e passkey con firme simulate; rimozione personale e recupero globale selettivo, superadmin escluso | Prove passkey reali Mac/iPhone |
 | Admin | Modalità registrazione, inviti, approvazione/sospensione, modifica utenti, rotazione gate | Politiche/parametri, audit e monitoraggio completi, backup/aggiornamenti da pannello |
 | Gruppi | Ruoli/virtuali, inviti/claim, stati, dettagli, proprietà, uscita/riattivazione, fusioni reversibili e deleghe granulari | Verifiche avanzate del backlog |
-| Spese/calcoli | Centesimi/Decimal, cinque modalità, composte, stelle pagatori, categorie/tag, calcolatrice con formule facoltative, revisioni, duplicazione, modelli, ricorrenze e anticipi dedicati | Strumenti dei blocchi successivi |
-| Valute | 20 valute a due decimali, cambio automatico/manuale, controvalore immediato, cambio valuta principale con storico | Altre valute/unità minime e i18n completa |
+| Spese/calcoli | Unità minime ISO/Decimal (20 valute storiche a due decimali; codici aggiuntivi a 0/3 decimali dietro flag superadmin), cinque modalità, composte, stelle pagatori, categorie/tag con icone configurabili per gruppo, calcolatrice con formule facoltative, revisioni, duplicazione, modelli, ricorrenze e anticipi dedicati | Strumenti dei blocchi successivi |
+| Valute | 20 codici storici a due decimali e 13 codici ISO aggiuntivi; JPY/KRW/VND a 0, BHD/JOD/KWD a 3. Conversione e cambio principale rispettano scala di partenza/destinazione | Flag superadmin `extended_currencies_enabled` spento per default; tasso manuale per coppie senza quotazione automatica; i18n completa ancora aperta |
 | Saldi Smart | Default attivo, disattivabile per gruppo; riduzione trasferimenti oppure debiti diretti per voce/spesa, con pubblici separati | Simulazioni e casi avanzati del backlog |
 | Panoramica | Crediti/debiti da tutti i gruppi, popup per persona, valute distinte, account collegati riconosciuti; Saldato atomico nei gruppi originari | Nessuna fusione automatica di virtuali omonimi: resta il futuro percorso di associazione/fusione |
 | Rimborsi | Parziali, conferma ricevente, Saldato diretto/globale, annullamento/ripristino, cronologia, ricevute, contestazioni motivate e deleghe | Automazioni/promemoria futuri |
-| Allegati | JPG/PNG/WebP/PDF validati localmente, anteprime immagini, download protetti, file privati persistenti, quote e cestino/ripristino; spese e rimborsi | Nessun OCR; cancellazione fisica/retention amministrativa nel blocco 14 |
+| Allegati | JPG/PNG/WebP/PDF validati localmente, anteprime immagini, download protetti, file privati persistenti, quote e cestino/ripristino; OCR immagini locale opzionale | OCR off di default, solo superadmin può abilitarlo; output da controllare, PDF esclusi; retention/cancellazione fisica nel blocco 14 |
 | Privacy/ospiti | Ambiti rigorosi, esclusi senza effetti visibili, rivelazione manuale/programmata, riconciliazione esplicita degli incassi, link limitati/revocabili; originali e allegati privati conservati | Controlli sulle future integrazioni |
-| Web/mobile | Italiano, menu completo mobile, temi per account, form responsive e popup centrati/scorrevoli; immagini/PDF e ricevute provati in browser mobile | Accessibilità sistematica, prove smartphone reali, schermate future |
-| PWA/offline | Manifest presente | Service worker, installazione completa, cache opt-in, coda/sync e conflitti |
+| Web/mobile | Italiano, menu completo mobile, quattro temi per account, form responsive e popup centrati/scorrevoli; immagini/PDF e ricevute provati in browser mobile | Accessibilità sistematica, prove smartphone reali, schermate future |
+| PWA/offline | Installazione, aggiornamento guidato e shell statica; API escluse; archivio opt-in cifrato per gruppi selezionati e spese pubbliche; coda/sync e risoluzione conflitti | Prove su dispositivi reali e quote di storage per browser |
 | Telegram | Implementato, servizio opzionale spento di default | Prova bot reale e webhook HTTPS; dettagli in telegram.md |
-| OCR | Pianificato, non implementato | Motore e integrazione blocco 12 |
+| OCR | Implementato localmente per JPEG/PNG/WebP, off di default e attivabile solo dal superadmin | Accuratezza su ricevute rappresentative e profilo risorse server ancora da verificare |
+| Interruttori superadmin | PWA, archivio offline, temi, icone categoria, OCR e valute ISO aggiuntive; visibilità UI e blocco API | Dati utente/copie cifrate preesistenti conservati; policy si aggiorna quando il browser è online |
+| Lingue | Italiano iniziale; cataloghi e guide in italiano, inglese, spagnolo e francese. `localization_enabled` è attivabile dal Super Admin ed è off per default | Revisione visiva completa, VoiceOver/Safari/iPhone e prove su host di produzione ancora aperte. Vedi `localizzazione.md` |
 | Strumenti avanzati | Ricerca/filtri, budget/grafici, simulazioni, riepiloghi finali e import/export CSV/JSON/PDF | PWA e funzioni successive |
 | Backup | DB+file privati con manifest/digest e cifratura autenticata, compatibilità legacy, ripristino reale completo QA riuscito | Pianificazione, retention, pulizia e ripristini periodici operativi |
 | Accessi/deploy | Dominio HTTPS e alias locali/LAN configurabili; accesso locale e LAN verificato sul Mac secondo .env dell’utente | Server Linux e Nginx/Tunnel reali, firewall e verifica infrastruttura |

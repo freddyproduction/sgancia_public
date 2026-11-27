@@ -72,7 +72,7 @@ def edit_expense(db,group_id,expense_id,body,if_match,user,commit=True):
     row.total=data['total'];row.items=data['items']
     for p in set(data['paid'])|set(data['owed']):
         db.add(Entry(group_id=group_id,expense_id=row.id,participant_id=p,revision=row.version,paid=data['paid'].get(p,0),owed=data['owed'].get(p,0)))
-    db.add(ExpenseRevision(expense_id=row.id,version=row.version,actor_id=user.id,snapshot=expense_snapshot(body)))
+    db.add(ExpenseRevision(expense_id=row.id,version=row.version,actor_id=user.id,snapshot=expense_snapshot(body,db.get(Group,group_id).currency)))
     audit(db,user.id,'expense.revised')
     if commit:db.commit()
     else:db.flush()

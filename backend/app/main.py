@@ -167,6 +167,6 @@ if static.exists():
     def web(path: str):
         if path.startswith(('api/', 'health/')):
             return JSONResponse({'detail': 'Not found'}, status_code=404)
-        if path in ('icon.svg', 'manifest.webmanifest'):
+        if path in ('icon.svg', 'manifest.webmanifest', 'service-worker.js'):
             return FileResponse(static / path)
         return FileResponse(static / 'index.html')

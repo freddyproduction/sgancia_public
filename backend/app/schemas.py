@@ -1,7 +1,7 @@
 from datetime import date
 from .exchange import CURRENCIES
 from typing import Literal
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator, model_validator
 
 
 class Strict(BaseModel):
@@ -9,7 +9,14 @@ class Strict(BaseModel):
 
 
 class PreferencesIn(Strict):
-    theme: Literal['light','dark']
+    theme: Literal['light','dark','sabb','bosco'] | None = None
+    locale: Literal['it','en','es','fr'] | None = None
+
+    @model_validator(mode='after')
+    def at_least_one_preference(self):
+        if self.theme is None and self.locale is None:
+            raise ValueError('Indica almeno una preferenza da aggiornare')
+        return self
 
 
 class GateIn(Strict):
@@ -116,3 +123,10 @@ class CodeIn(Strict):
 
 class ExpressionIn(Strict):
     expression: str = Field(min_length=1, max_length=300)
+    currency: str = Field(default='EUR', min_length=3, max_length=3)
+
+    @field_validator('currency')
+    @classmethod
+    def supported_currency(cls, value):
+        if value not in CURRENCIES:raise ValueError('Valuta non supportata')
+        return value

@@ -7,6 +7,7 @@ from .schemas import Strict,Credentials
 from .security import admin,recent,cipher,audit,throttle
 from .models import Instance,MailMessage
 from .db import get_db
+from .localization import translate
 from .mail_delivery import configuration,configured,enqueue
 from .account_security import locked_user
 from .passkeys import ensure_live_session
@@ -60,5 +61,5 @@ def save_smtp(body:SMTPIn,request:Request,user=Depends(admin),db=Depends(get_db)
 def test_smtp(request:Request,user=Depends(admin),db=Depends(get_db)):
     throttle(db,'smtp-test:'+user.id,3);require_admin_session(db,request,user)
     if not configured(db):raise HTTPException(503,'Salva e abilita prima una configurazione SMTP completa')
-    enqueue(db,user.email,'Sgancia — prova invio email','Messaggio di prova richiesto dall’amministratore globale di Sgancia. Nessuna azione richiesta.',int(time.time())+1800)
+    enqueue(db,user.email,translate(user.locale,'Sgancia — prova invio email'),translate(user.locale,'Messaggio di prova richiesto dall’amministratore globale di Sgancia. Nessuna azione richiesta.'),int(time.time())+1800)
     audit(db,user.id,'installation.smtp_test_requested');db.commit();return {'message':'Prova accodata verso l’email del tuo account. Controlla posta e stato della coda.'}

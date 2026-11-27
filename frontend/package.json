@@ -7,7 +7,10 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "test": "vitest run",
-    "test:a11y": "node e2e/accessibility.mjs"
+    "test:a11y": "node e2e/accessibility.mjs",
+    "test:pwa": "npm run build && node e2e/pwa-worker.mjs",
+    "test:offline": "node e2e/offline-data.mjs",
+    "i18n:coverage": "node scripts/i18n-coverage.mjs && python3 scripts/i18n-backend-coverage.py"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

@@ -29,3 +29,9 @@ L’apertura della vista consuma un utilizzo e rilascia una concessione file fir
 ## Backup
 
 Il backup cifrato comprende DB, blob e anteprime con manifest/digest. È stato verificato un ripristino reale completo su dati sintetici dopo aver rimosso schema e file del solo ambiente QA. Vedi [backup e ripristino](backup-ripristino.md).
+
+## Lettura OCR facoltativa
+
+L’OCR è disattivato per impostazione iniziale. Il superadmin può abilitarlo in **Impostazioni → Amministrazione e operatività → Politiche**. Quando è attivo, chi può già consultare l’allegato può chiedere una lettura locale per immagini JPEG, PNG e WebP; i PDF non sono supportati. L’estrazione usa Tesseract installato nell’immagine Docker, senza servizi esterni. Sono applicati timeout e limiti di CPU/memoria, con massimo 5 richieste per utente ogni 5 minuti.
+
+Testo, totale e voci sono suggerimenti modificabili, non dati attendibili: OCR può confondere cifre, separatori decimali, date e subtotali. Controllare ogni campo nella bozza prima di salvarla. Il risultato OCR non viene conservato; la bozza viene salvata solo dopo conferma esplicita nel normale modulo spese e mantiene il pubblico/ambito riservato della spesa d’origine. L’immagine allegata resta soggetta ai normali permessi, conservazione e percorso dati descritti sopra. Per le foto Telegram, aprire la ricevuta dagli allegati web: il bot non restituisce il testo OCR in chat.

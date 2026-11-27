@@ -1,12 +1,12 @@
 """Safe, versioned source values shared by manual entry and automation."""
-from decimal import Decimal
-from .money import minor
+from .money import minor,decimal_amount
 
 
-def expense_snapshot(body):
+def expense_snapshot(body,default_currency='EUR'):
     draft=body.model_dump(mode='json')
+    currency=body.currency or default_currency
     if not body.remember_expressions:
-        numeric=lambda value:f'{Decimal(minor(value))/100:.2f}'
+        numeric=lambda value:decimal_amount(minor(value,currency),currency)
         draft['payers']={p:numeric(v) for p,v in draft['payers'].items()}
         for item in draft['items']:
             item['amount']=numeric(item['amount'])

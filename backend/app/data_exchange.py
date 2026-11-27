@@ -1,7 +1,7 @@
 """Portable authorized snapshots and explicit, atomic imports. Never restore accounts."""
 from copy import deepcopy
 from datetime import date
-from decimal import Decimal,InvalidOperation
+from decimal import InvalidOperation
 from io import StringIO
 import csv,hashlib,json,time,unicodedata
 from typing import Literal
@@ -17,7 +17,7 @@ from .groups import membership,visible,build_expense,record_expense
 from .insights import lock,records,filtered
 from .finance import finance_view
 from .expense_tools import expense_snapshot,reconcile_allocation_order
-from .money import minor
+from .money import minor,decimal_amount
 from .pdf_reports import report_pdf
 router=APIRouter(prefix='/api/v1',tags=['Importazione ed esportazione'])
 MAX_BYTES=2*1024*1024
@@ -98,7 +98,7 @@ def portable_draft(db,gid,eid,user,target):
     reconcile_allocation_order(draft)
     if len(refs)>200:raise HTTPException(413,'Il formato di scambio supporta al massimo 200 riferimenti per spesa')
     # Honor the current consent, even for pre-feature numeric/legacy source snapshots.
-    draft=expense_snapshot(ExpenseIn.model_validate(draft))
+    draft=expense_snapshot(ExpenseIn.model_validate(draft),target)
     return draft,quote
 
 
@@ -133,7 +133,7 @@ def download(data,format,guest=False):
         if len(json.dumps(data,ensure_ascii=False))>MAX_BYTES:raise HTTPException(413,'Report troppo esteso: restringi le spese esportate')
         content=report_pdf(data);media='application/pdf'
     elif guest:
-        rows=[{'date':e['date'],'title':e['title'],'category':e.get('category') or '','amount':f"{Decimal(e['total'])/100:.2f}",'currency':data['group']['currency']} for e in data['expenses']]
+        rows=[{'date':e['date'],'title':e['title'],'category':e.get('category') or '','amount':decimal_amount(e['total'],data['group']['currency']),'currency':data['group']['currency']} for e in data['expenses']]
         content=csv_bytes(rows,['date','title','category','amount','currency']);media='text/csv; charset=utf-8'
     else:
         rows=[]
@@ -323,7 +323,7 @@ def preview_import(gid:str,body:PreviewIn,user=Depends(current),db=Depends(get_d
             origins.add(origin)
             draft=remap_draft(raw,body.mapping,active,g,actor,body.rates,source_group)
             data=build_expense(db,gid,draft,actor);fingerprint=normalized(draft,data,g.currency)
-            row.update(draft=expense_snapshot(draft),total=data['total'],paid=data['paid'],owed=data['owed'],source_currency=draft.currency,rate=draft.exchange_rate,fingerprint=fingerprint,private=draft.audience is not None,status='ready',message='Pronta')
+            row.update(draft=expense_snapshot(draft,g.currency),total=data['total'],paid=data['paid'],owed=data['owed'],source_currency=draft.currency,rate=draft.exchange_rate,fingerprint=fingerprint,private=draft.audience is not None,status='ready',message='Pronta')
             prior=db.scalar(select(ImportedExpense).where(ImportedExpense.group_id==gid,ImportedExpense.participant_id==actor.id,ImportedExpense.origin==origin))
             if prior:row.update(status='imported',message='Origine già importata da questo partecipante')
             elif fingerprint in known or fingerprint in seen:row.update(status='duplicate',message='Spesa identica visibile o ripetuta nel file: verifica prima di includerla')

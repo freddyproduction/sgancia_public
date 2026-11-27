@@ -16,7 +16,7 @@ router = APIRouter(prefix='/api/v1/auth', tags=['Autenticazione'])
 
 def user_out(user,db):
     from .superadmin import is_superadmin
-    return {'avatar_icon':user.avatar_icon,'avatar_version':user.avatar_version,'avatar_url':f'/api/v1/account/avatar?v={user.avatar_version}' if user.avatar else None,'id': user.id, 'name': user.name, 'email': user.email, 'admin': user.admin, 'totp': bool(user.totp_secret), 'theme': user.theme, 'email_verified':user.email_verified,'superadmin':is_superadmin(db,user.id),'admin_permissions':__import__('app.admin_permissions',fromlist=['permissions']).permissions(db,user)}
+    return {'avatar_icon':user.avatar_icon,'avatar_version':user.avatar_version,'avatar_url':f'/api/v1/account/avatar?v={user.avatar_version}' if user.avatar else None,'id': user.id, 'name': user.name, 'email': user.email, 'admin': user.admin, 'totp': bool(user.totp_secret), 'theme': user.theme, 'locale':user.locale, 'email_verified':user.email_verified,'superadmin':is_superadmin(db,user.id),'admin_permissions':__import__('app.admin_permissions',fromlist=['permissions']).permissions(db,user),'features':__import__('app.runtime_policy',fromlist=['feature_flags']).feature_flags(db)}
 
 
 def totp_check(db, user, code):
@@ -56,6 +56,12 @@ def policy(instance=Depends(gate)):
 def entry_policy(db=Depends(get_db)):
     instance=db.get(Instance,1)
     return {'gate_enabled':True if not instance else instance.gate_enabled,'registration':instance.registration if instance and not instance.gate_enabled else None}
+
+
+@router.get('/features')
+def features(db=Depends(get_db)):
+    from .runtime_policy import feature_flags
+    return feature_flags(db)
 
 
 @router.post('/register', status_code=201)
@@ -149,8 +155,14 @@ def me(user=Depends(current),db=Depends(get_db)):
 
 @router.put('/preferences')
 def preferences(body:PreferencesIn,user=Depends(current),db=Depends(get_db)):
+    flags=__import__('app.runtime_policy',fromlist=['feature_flags']).feature_flags(db)
+    if body.theme is not None and not flags['themes_enabled']:
+        raise HTTPException(403,'La personalizzazione dei temi è disattivata dal superadmin')
+    if body.locale is not None and not flags['localization_enabled']:
+        raise HTTPException(403,'La scelta della lingua è disattivata dal superadmin')
     row=db.scalar(select(User).where(User.id==user.id).with_for_update())
-    row.theme=body.theme
+    if body.theme is not None:row.theme=body.theme
+    if body.locale is not None:row.locale=body.locale
     db.commit()
     return user_out(row,db)
 

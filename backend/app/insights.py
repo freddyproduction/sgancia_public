@@ -101,7 +101,7 @@ def budgets(gid:str,user=Depends(current),db=Depends(get_db)):
 
 def set_budget(row,body,g,actor):
     if body.scope=='public' and actor.role not in ('owner','admin'):raise HTTPException(403,'Solo gli amministratori gestiscono i budget pubblici')
-    try:amount=minor(body.amount)
+    try:amount=minor(body.amount,g.currency)
     except ValueError as e:raise HTTPException(422,str(e)) from None
     if not 0<amount<=MAX_MINOR or body.start>body.end or not body.name.strip():raise HTTPException(422,'Nome, importo o periodo non valido')
     row.name=body.name.strip();row.scope=body.scope;row.amount=amount;row.threshold=body.threshold;row.start=body.start.isoformat();row.end=body.end.isoformat();row.category=body.category.strip();row.tag=body.tag.strip();row.currency=g.currency
@@ -201,7 +201,7 @@ def simulate(gid:str,body:SimulationIn,user=Depends(current),db=Depends(get_db))
         people=set(db.scalars(select(Participant.id).where(Participant.group_id==gid,Participant.merged_into.is_(None))))
         allowed=set(body.audience) if body.audience is not None else people
         if not allowed<=people or actor.id not in allowed or body.sender not in allowed or body.recipient not in allowed or body.sender==body.recipient:raise HTTPException(422,'Partecipanti o pubblico non validi')
-        try:value=minor(body.amount or '')
+        try:value=minor(body.amount or '',g.currency)
         except ValueError as e:raise HTTPException(422,str(e)) from None
         if value<=0:raise HTTPException(422,'Importo non valido')
         ps.append({'sender':body.sender,'recipient':body.recipient,'amount':value,'audience':body.audience,'status':'confirmed'})

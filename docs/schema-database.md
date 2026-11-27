@@ -13,7 +13,7 @@ Migrazioni Alembic versionate in `backend/migrations/versions`; modelli in `back
 
 Foreign key composte nel ledger e nei rimborsi impediscono riferimenti a partecipanti di un altro gruppo. Totale e quote sono interi in unità minime; le quattro valute iniziali hanno due decimali. Ogni revisione della spesa produce quote bilanciate; le aggregazioni selezionano esclusivamente la revisione corrente. Le revisioni precedenti non vengono cancellate.
 
-Il modello completo previsto rimane in `brain/03-modello-dati.md`. Le tabelle Telegram sono implementate (stato, collegamenti, concessioni, inbox, azioni e outbox cifrate); importazione/esportazione del blocco 07 disponibile. Storage, outbox email, ricorrenze, deleghe e fusioni sono presenti. Il fatto che siano descritte nel brain non significa che esistano nel database.
+Il modello completo previsto è documentato nelle specifiche tecniche del progetto. Le tabelle Telegram sono implementate (stato, collegamenti, concessioni, inbox, azioni e outbox cifrate); importazione/esportazione del blocco 07 disponibile. Storage, outbox email, ricorrenze, deleghe e fusioni sono presenti. Il fatto che siano descritte nel brain non significa che esistano nel database.
 
 Aggiornamento: groups include description/icon/image binaria WebP e metadata_version. expenses include deleted per il cestino reversibile. ExpenseRevision registra anche eliminazioni/ripristini; Entry conserva le versioni precedenti. Le immagini dei gruppi sono nel DB e quindi già incluse nei dump cifrati; gli allegati delle spese sono nello storage privato incluso nel bundle di backup.
 
@@ -23,7 +23,7 @@ Aggiornamento: groups include description/icon/image binaria WebP e metadata_ver
 
 ## Tema per account
 
-users.theme: String(5), non nullo, vincolo light/dark. Default ORM light; migrazione a18e9bf24601 inizializza gli account esistenti a light e poi rimuove il default server. Campo incluso nel backup DB, non in storage separato del browser.
+users.theme: String(5), non nullo, vincolo light/dark/sabb/bosco; il campo è incluso nel backup DB. La migrazione b3a9e7c16d22 amplia il vincolo senza cambiare le preferenze già salvate; in downgrade Sabbia/Bosco diventano Scuro. `categories.icon` è nullable e memorizza l’icona scelta nel gruppo; i valori arrivano da una lista consentita validata dall’API.
 
 ## Allegati e Smart (b65d3ea41902)
 
@@ -62,6 +62,11 @@ instance.superadmin_id nullable prima del bootstrap, FK users.id con ON DELETE R
 
 `guest_links.show_exports`: default false per i link preesistenti, consenso esplicito nei nuovi link. `import_batches`: account/gruppo/partecipante, valuta, payload cifrato, scadenza, flag applied ed esito; dopo applicazione rimane un payload vuoto cifrato. `imported_expenses`: provenienza hash, gruppo/partecipante ed expense_id, vincolo unico per gruppo/partecipante/origine. Non contiene identità degli account di origine. Gli snapshot spesa possono conservare `exchange_context` con base/quote/rate/source/date dichiarati, sempre etichettati importati nel controvalore e nello storico. Nessuna tabella export persistente: file generati in memoria.
 
-`ExpenseRevision.snapshot.allocation_order` conserva il criterio dei pareggi nei maggiori resti per il trasferimento nativo fra gruppi: i riferimenti vengono rimappati senza riassegnare centesimi. La rivelazione/duplicazione e l’editor riconciliano i riferimenti correnti; non contiene osservatori esclusi dal nuovo pubblico. Nessuna nuova tabella per questo metadato.
+`ExpenseRevision.snapshot.allocation_order` conserva il criterio dei pareggi nei maggiori resti per il trasferimento nativo fra gruppi: i riferimenti vengono rimappati senza riassegnare unità minime monetarie. La rivelazione/duplicazione e l’editor riconciliano i riferimenti correnti; non contiene osservatori esclusi dal nuovo pubblico. Nessuna nuova tabella per questo metadato.
 
 Catalogo completo di tabelle, colonne, tipi e riferimenti: [database-reference.md](database-reference.md), generato da scripts/export_reference.py senza leggere dati. Architettura e confini: [architettura-sicurezza.md](architettura-sicurezza.md).
+
+
+## Scala monetaria
+
+Gli importi persistiti sono interi nelle unità minime ISO della valuta del gruppo: le valute legacy conservano la scala storica a due decimali; i codici aggiuntivi JPY/KRW/VND sono a 0 e BHD/JOD/KWD a 3. Il catalogo aggiuntivo non richiede una migrazione: il codice valuta determina la scala dei nuovi valori, mentre gli interi storici restano invariati. Il flag superadmin `extended_currencies_enabled` è off di default. Vedi [valute.md](valute.md).

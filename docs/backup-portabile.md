@@ -8,7 +8,7 @@
 
 ## Creazione e protezione
 
-Scegli nome del file e password di almeno 12 caratteri. `.sgp` è JSON strutturato compresso, protetto con AES-256-GCM, chiave derivata con scrypt e sale casuale. Non contiene SQL eseguibile. La password non è recuperabile: conserva file e password separatamente. Il browser gestisce la destinazione del download; puoi abilitarne la scelta nelle sue impostazioni.
+Scegli nome del file e password di almeno 12 caratteri. `.sgp` è JSON strutturato compresso, protetto con AES-256-GCM, chiave derivata con scrypt e sale casuale. Non contiene SQL eseguibile. La password non è recuperabile: conserva file e password separatamente. Il browser gestisce la destinazione del download; puoi abilitarne la scelta nelle sue impostazioni. I file `.sgp` sono download gestiti dal browser: `SGANCIA_DATA_DIR` e `SGANCIA_BACKUP_DIR` configurano solo i bind mount del server Compose.
 
 **Il backup contiene anche i dati riservati. Chi possiede file e password può decifrarli fuori dall’app.** Dopo il ripristino, l’app conserva i destinatari delle spese e non le rende pubbliche. Non è cifratura end-to-end contro chi possiede l’archivio.
 

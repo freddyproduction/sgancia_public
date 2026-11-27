@@ -3,6 +3,30 @@ import re
 from decimal import Decimal, InvalidOperation, localcontext, ROUND_HALF_UP
 
 MAX_MINOR = 10**12
+ZERO_DECIMAL_CURRENCIES = frozenset({'JPY', 'KRW', 'VND'})
+THREE_DECIMAL_CURRENCIES = frozenset({'BHD', 'JOD', 'KWD', 'OMR', 'TND'})
+
+
+def currency_exponent(currency: str = 'EUR') -> int:
+    if currency in ZERO_DECIMAL_CURRENCIES:
+        return 0
+    if currency in THREE_DECIMAL_CURRENCIES:
+        return 3
+    return 2
+
+
+def currency_scale(currency: str = 'EUR') -> int:
+    return 10 ** currency_exponent(currency)
+
+
+def decimal_amount(value: int, currency: str = 'EUR') -> str:
+    exponent = currency_exponent(currency)
+    scale = 10 ** exponent
+    if exponent == 0:
+        return str(value)
+    sign = '-' if value < 0 else ''
+    value = abs(value)
+    return f'{sign}{value // scale}.{value % scale:0{exponent}d}'
 TOKEN = re.compile(r'\s*(?:(\d+(?:[.,]\d+)?)|([+*/()%\-]))')
 
 
@@ -70,15 +94,34 @@ def calculate(expression: str) -> Decimal:
         with localcontext() as ctx:
             ctx.prec = 40
             result = expr()
-        if pos != len(tokens) or not result.is_finite() or abs(result) > Decimal(MAX_MINOR) / 100:
+        if pos != len(tokens) or not result.is_finite() or abs(result) > Decimal(MAX_MINOR):
             raise ValueError('Risultato non valido o fuori limite')
         return result
     except (InvalidOperation, RecursionError, OverflowError):
         raise ValueError('Espressione non valida') from None
 
 
-def minor(expression: str) -> int:
-    return int((calculate(expression) * 100).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+def minor(expression: str, currency: str = 'EUR') -> int:
+    scale = currency_scale(currency)
+    value = int((calculate(expression) * scale).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    if abs(value) > MAX_MINOR:
+        raise ValueError('Risultato fuori limite')
+    return value
+
+
+def convert_minor(value: int, rate: Decimal, source: str, target: str) -> int:
+    """Convert integer minor units while respecting both currencies' exponents."""
+    converted = (Decimal(value) / currency_scale(source) * rate * currency_scale(target))
+    result = int(converted.quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+    if abs(result) > MAX_MINOR:
+        raise ValueError('Importo convertito fuori limite')
+    return result
+
+
+def threshold_minor(value: int, currency: str) -> int:
+    """Notification thresholds are stored as hundredths of a major unit."""
+    scaled = Decimal(value) * currency_scale(currency) / 100
+    return max(1, int(scaled.quantize(Decimal('1'), rounding=ROUND_HALF_UP)))
 
 
 def allocate(total: int, weights: dict[str, str], tie_order: list[str] | None = None) -> dict[str, int]:

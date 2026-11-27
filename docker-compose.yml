@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: sgancia
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - ${SGANCIA_DATA_DIR:-./data}/postgres:/var/lib/postgresql/data
     healthcheck:
       test: [CMD-SHELL, 'pg_isready -U sgancia -d sgancia']
       interval: 5s
@@ -48,13 +48,13 @@ services:
     user: '0:0'
     command: [python, -m, app.attachment_storage]
     environment: *api_env
-    volumes: ['./data/attachments:/app/storage']
+    volumes: ['${SGANCIA_DATA_DIR:-./data}/attachments:/app/storage']
     networks: [internal]
   api:
     image: sgancia:local
     restart: unless-stopped
     environment: *api_env
-    volumes: ['./data/attachments:/app/storage']
+    volumes: ['${SGANCIA_DATA_DIR:-./data}/attachments:/app/storage']
     ports: ['${SGANCIA_BIND_IP:-127.0.0.1}:${SGANCIA_PORT:-8088}:8000']
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -99,14 +99,14 @@ services:
     user: '0:0'
     command: [python, -m, app.backup_storage]
     environment: *api_env
-    volumes: ['./backups/automatic:/app/backups']
+    volumes: ['${SGANCIA_BACKUP_DIR:-./backups}/automatic:/app/backups']
     networks: [internal]
   backup:
     image: sgancia:local
     restart: unless-stopped
     command: [python, -m, app.maintenance]
     environment: *api_env
-    volumes: ['./backups/automatic:/app/backups', './data/attachments:/app/storage:ro']
+    volumes: ['${SGANCIA_BACKUP_DIR:-./backups}/automatic:/app/backups', '${SGANCIA_DATA_DIR:-./data}/attachments:/app/storage:ro']
     depends_on:
       migrate: {condition: service_completed_successfully}
       storage-init: {condition: service_completed_successfully}
@@ -121,7 +121,7 @@ services:
     restart: unless-stopped
     command: [python, -m, app.telegram_service]
     environment: *api_env
-    volumes: ['./data/attachments:/app/storage']
+    volumes: ['${SGANCIA_DATA_DIR:-./data}/attachments:/app/storage']
     depends_on:
       migrate: {condition: service_completed_successfully}
       storage-init: {condition: service_completed_successfully}

@@ -12,6 +12,7 @@ from .models import Notification,NotificationPreference,Expense,ExpenseRevision,
 from .schemas import Strict
 from .security import current
 from .groups import membership,visible
+from .money import threshold_minor
 router=APIRouter(prefix='/api/v1/notifications',tags=['Notifiche'])
 
 class Preferences(Strict):
@@ -72,7 +73,7 @@ def permitted(db,n,user):
     if n.kind in ('reminder','summary') and pref[n.kind]=='off':return False
     if n.kind=='reminder':
         from .finance import finance_view
-        if finance_view(db,g.id,user)['summary']['payable']<pref['threshold']:return False
+        if finance_view(db,g.id,user)['summary']['payable']<threshold_minor(pref['threshold'],g.currency):return False
     if n.kind=='expense':
         row=db.get(Expense,n.resource)
         return bool(row and row.group_id==g.id and visible(row,actor))
@@ -234,7 +235,7 @@ def run_user(db,uid_,now=None):
             if frequency=='off' or not due(db,user.id,g.id,frequency,pref['hour'],now):continue
             key=f'{kind}:{g.id}:{actor.id}:{frequency}:{scheduled_slot(now,frequency,pref)[1]}'
             if db.scalar(select(Notification.id).where(Notification.user_id==user.id,Notification.event_key==key)):continue
-            if kind=='reminder' and finance_view(db,g.id,user)['summary']['payable']<pref['threshold']:continue
+            if kind=='reminder' and finance_view(db,g.id,user)['summary']['payable']<threshold_minor(pref['threshold'],g.currency):continue
             add(db,user,actor,g.id,key,kind,g.id,now=now);db.flush()
         # At most one generic email per group and cadence, regardless of event volume.
         if not pref['email'] or not user.email_verified or not configured(db) or not due(db,user.id,g.id,pref['frequency'],pref['hour'],now):continue

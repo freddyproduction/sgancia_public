@@ -1,3 +1,5 @@
+import {intlLocale} from './i18n'
+import {translateStatic} from "./i18n"
 import {RevealExpense} from './RevealExpense'
 import {useState} from 'react'
 import {api,send,type Detail} from './api'
@@ -9,7 +11,7 @@ type Dispute={id:string;participant:string;version:number;reason:string;status:s
 type History={versions:Version[];disputes:Dispute[];can_dispute:boolean;version:number}
 const fields:Record<string,string>={title:'Titolo',description:'Note',date:'Data',category:'Categoria',items:'Voci, quote e anticipi',payers:'Pagatori',audience:'Visibilità',currency:'Valuta',exchange_rate:'Cambio',exchange_token:'Quotazione conservata',deleted:'Cestino'}
 const statuses:Record<string,string>={open:'Aperta',resolved:'Risolta',rejected:'Respinta',withdrawn:'Ritirata'}
-export const dateTime=(n:number)=>new Date(n*1000).toLocaleString('it-IT')
+export const dateTime=(n:number)=>new Date(n*1000).toLocaleString(intlLocale())
 export function ExpenseHistory({detail,id,title,onClose,onChanged}:{detail:Detail;id:string;title:string;onClose:()=>void;onChanged:()=>Promise<void>}){
  const[visibility,setVisibility]=useState(false)
  const[data,setData]=useState<History|null>(null),[selected,setSelected]=useState<number|null>(null),[reason,setReason]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[resolving,setResolving]=useState<{dispute:Dispute;status:string}|null>(null)
@@ -22,5 +24,5 @@ export function ExpenseHistory({detail,id,title,onClose,onChanged}:{detail:Detai
 }
 function SnapshotView({version:v,name,label}:{version:Version;name:(id:string)=>string;label:string}){
  const s=v.snapshot,map=(values:Record<string,string>)=>Object.entries(values).map(([id,value])=>`${name(id)}: ${value||'automatico'}`).join(' · ')
- return <section className="history-version"><h3>{label} · v{v.version}</h3><b>{s.title}</b><p>{s.date} · {s.category} · {s.currency??v.currency}</p><p className="history-text">{s.description}</p><p className="small">{(s.tags??[]).map(t=>'#'+t).join(' · ')}{s.remember_expressions?' · Formule conservate':''}</p><p className="small">{s.deleted?'Nel cestino · ':''}{s.audience?'Riservata':'Pubblica'}{v.conversion?` · Cambio conservato: ${v.conversion.rate} · ${v.conversion.source} · ${v.conversion.date??''}`:''}</p>{s.items.map((i,index)=><div className="history-item" key={index}><b>{i.title||`Voce ${index+1}`} · {i.amount} {s.currency??v.currency}</b><p>Divisione: {({equal:'In parti uguali',percent:'Percentuali',exact:'Importi esatti',weight:'Pesi',quantity:'Quantità'} as Record<string,string>)[i.mode]??i.mode}</p><p>Quote: {map(i.shares)}</p>{i.payers&&<p>Pagato da: {map(i.payers)}</p>}</div>)}{s.payers&&Object.keys(s.payers).length>0&&<p>Pagato da: {map(s.payers)}</p>}</section>
+ return <section className="history-version"><h3>{label} · v{v.version}</h3><b>{s.title}</b><p>{s.date} · {s.category} · {s.currency??v.currency}</p><p className="history-text">{s.description}</p><p className="small">{(s.tags??[]).map(t=>'#'+t).join(' · ')}{s.remember_expressions?' · Formule conservate':''}</p><p className="small">{s.deleted?'Nel cestino · ':''}{s.audience?translateStatic("Riservata"):'Pubblica'}{v.conversion?` · Cambio conservato: ${v.conversion.rate} · ${v.conversion.source} · ${v.conversion.date??''}`:''}</p>{s.items.map((i,index)=><div className="history-item" key={index}><b>{i.title||`Voce ${index+1}`} · {i.amount} {s.currency??v.currency}</b><p>Divisione: {({equal:'In parti uguali',percent:'Percentuali',exact:'Importi esatti',weight:'Pesi',quantity:'Quantità'} as Record<string,string>)[i.mode]??i.mode}</p><p>Quote: {map(i.shares)}</p>{i.payers&&<p>Pagato da: {map(i.payers)}</p>}</div>)}{s.payers&&Object.keys(s.payers).length>0&&<p>Pagato da: {map(s.payers)}</p>}</section>
 }

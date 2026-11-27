@@ -56,7 +56,7 @@ class SwitchIn(Strict):
 
 
 def plan_draft(body,target,auto_fx):
-    draft=expense_snapshot(body)
+    draft=expense_snapshot(body,target)
     if draft.get('exchange_token') and not auto_fx:
         from .exchange import read_quote
         draft['exchange_rate']=read_quote(draft['exchange_token'],body.currency,target)['rate']

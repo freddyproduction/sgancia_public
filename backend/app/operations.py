@@ -54,10 +54,22 @@ def get_policy(user=Depends(admin),db=Depends(get_db)):return policy(db)
 @router.put('/policy')
 def save_policy(body:Policy,request:Request,user=Depends(admin),db=Depends(get_db)):
     row=instance_locked(db);user=require_admin_session(db,request,user)
+    current=policy(db)
+    from .runtime_policy import FEATURE_SWITCHES
+    requested={key:getattr(body,key) for key in FEATURE_SWITCHES if key in body.model_fields_set}
+    if any(current[key]!=value for key,value in requested.items()):
+        from .admin_permissions import require_superadmin
+        require_superadmin(db,user)
+    from .runtime_policy import LOCALIZATION_CATALOG_READY
+    if requested.get('localization_enabled') and not LOCALIZATION_CATALOG_READY:
+        raise HTTPException(422,'Le traduzioni complete delle lingue abilitate non sono ancora pronte')
+    settings=body.model_dump()
+    for key in FEATURE_SWITCHES:
+        if key not in body.model_fields_set:settings[key]=current[key]
     from .mail_delivery import configured
     if body.require_verified_email and (not user.email_verified or not configured(db)):raise HTTPException(422,'Prima verifica la tua email e configura SMTP, per evitare di bloccare gli accessi')
     if body.audit_retention_days and body.audit_retention_days<7:raise HTTPException(422,'Conserva almeno 7 giorni di audit oppure lascia 0 per non eliminare')
-    row.runtime_policy=body.model_dump();audit(db,user.id,'installation.policy_changed');db.commit();return policy(db)
+    row.runtime_policy=settings;audit(db,user.id,'installation.policy_changed');db.commit();return policy(db)
 
 
 @router.get('/status')

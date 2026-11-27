@@ -1,0 +1,144 @@
+[
+  {
+    "id": "accesso",
+    "title": "Inicio de sesión, correo y recuperación de la cuenta",
+    "paragraphs": [
+      "Abre la dirección que te haya proporcionado el administrador. Si la barrera de instalación está activada, introduce su clave o usa la clave de acceso de instalación. Después, inicia sesión en tu cuenta con la contraseña y, si se solicita, con MFA, o con una clave de acceso personal. Las dos claves de acceso tienen funciones distintas.",
+      "El registro puede estar abierto, requerir aprobación, funcionar solo con invitación o estar desactivado, según la política global. Para verificar tu correo, solicita un mensaje en Ajustes de la cuenta; el administrador debe configurar SMTP. Los enlaces de verificación y recuperación caducan y solo se pueden usar una vez. No compartas contraseñas, códigos MFA, invitaciones ni claves.",
+      "Si pierdes tus factores de autenticación, utiliza un código de recuperación guardado en un lugar privado. Un administrador global puede restablecer los factores de otros usuarios, excepto los de los superadministradores. No existen contraseñas universales.",
+      "La clave de instalación y el inicio de sesión de la cuenta tienen duraciones independientes, configurables por el administrador global. Cerrar sesión revoca la sesión de la cuenta, pero conserva la clave de instalación verificada. Al volver, irás directamente al inicio de sesión mientras la barrera siga vigente. Para borrarla, elige Olvidar la clave de instalación en el formulario de inicio de sesión. La opción Sesión del navegador usa cookies hasta que se cierra el navegador, con un límite de 30 días en el servidor; la restauración de sesión del navegador puede conservarlas. Las duraciones se aplican a los nuevos inicios de sesión y son independientes de la confirmación de identidad para acciones sensibles.",
+      "Es posible que recibas un enlace de invitación a la plataforma compartida. Permite varios registros hasta que caduque o se alcance el límite de usos. No es una invitación a un grupo ni cambia el rol de una cuenta existente. Si se requiere aprobación, espera la confirmación."
+    ]
+  },
+  {
+    "id": "account",
+    "title": "Cuenta, apariencia y métodos de pago",
+    "paragraphs": [
+      "En Ajustes puedes modificar tu nombre, correo y contraseña, y gestionar MFA, claves de acceso y sesiones. Las acciones sensibles requieren una confirmación reciente de identidad: cuando sea necesario, un cuadro de diálogo solicitará la contraseña de la cuenta y MFA o un código de recuperación, si están habilitados. Tras verificarte, vuelve al formulario y pulsa de nuevo el botón de acción; esta no se repite automáticamente. Los temas Claro, Oscuro, Arena y Bosque se guardan en tu cuenta y también se aplican a tus otros dispositivos.",
+      "Las cuentas nuevas empiezan con el tema oscuro; puedes cambiarlo en Apariencia. Las preferencias de las cuentas existentes se mantienen. El botón de acceso rápido alterna entre Claro y Oscuro, o entre Arena y Bosque, conservando la paleta elegida. En Mi cuenta, elige una foto o un icono para el saludo, el menú y las listas de miembros del grupo. Antes de guardar, se muestra una vista previa de las fotos de cuenta, imágenes de grupo y métodos de pago; si una imagen supera los 2 MB, se te ofrecerá comprimirla. Elige el ajuste automático o un recorte cuadrado con zoom y posición, y guarda el formulario. El original no se modifica. Añade métodos de pago con una descripción, detalles útiles y una imagen dentro de los límites indicados. Estos son datos para recibir dinero: Sgancia no almacena tarjetas para cobrar ni realiza pagos. Comprueba el destinatario y el importe antes de usar servicios externos."
+    ]
+  },
+  {
+    "id": "gruppi",
+    "title": "Grupos, roles e invitaciones",
+    "paragraphs": [
+      "Crea un grupo con un nombre y una moneda principal. Los ajustes del grupo incluyen descripción, icono o imagen, miembros, roles, estado, invitaciones y papelera. El propietario dispone de todos los permisos de administración. Los administradores pueden eliminar miembros y espectadores, volver a abrir grupos archivados y restaurar grupos eliminados. Si queda otra cuenta activa, el propietario debe transferir la propiedad a una cuenta real antes de salir. Si solo quedan participantes virtuales, el propietario puede salir y el grupo pasa a la papelera; sus datos se conservan y se puede restaurar. El propietario y los administradores del grupo gestionan el grupo; los miembros editan los gastos que pueden ver; los espectadores solo pueden consultarlos. Ser administrador global no permite ver los gastos privados.",
+      "Puedes añadir participantes sin cuenta. Para vincular una cuenta más adelante, utiliza una invitación o vincula explícitamente a la persona existente: no crees duplicados ni vincules a personas basándote solo en el nombre. La vista previa indica quién se vinculará y qué saldos se conservarán.",
+      "Las invitaciones para cuentas nuevas, los códigos para cuentas existentes y los enlaces para invitados son vías distintas. Los enlaces para invitados son de solo lectura y muestran únicamente información pública; están desactivados globalmente de forma predeterminada. Si se activan, pueden tener contraseña, caducidad y límite de usos. Compártelos de forma privada.",
+      "Cada grupo dispone de códigos reutilizables y enlaces directos para los roles de miembro, espectador y administrador en Ajustes del grupo → Invitaciones e invitados / Códigos de invitación. Los administradores pueden ver y regenerar todos los códigos; los miembros pueden ver los códigos de miembro y espectador. Cada código solo puede vincular participantes virtuales con el mismo rol. El código se completa al abrir el enlace, incluso después de iniciar sesión. Si vas a compartirlo fuera de tu red local, copia el enlace usando tu dominio público. En Tengo una invitación, únete como persona nueva o vincula tu cuenta existente al participante sin cuenta, conservando gastos y saldos; luego elige tu nombre en el grupo. Comparte los códigos de forma privada: pueden vincular participantes virtuales, pero no permiten registrarse en la plataforma.",
+      "Amigos permite buscar por correo exacto, enviar solicitudes y crear enlaces personales revocables. Los administradores del grupo pueden añadir amigos confirmados en Miembros → Añadir persona.",
+      "La copia de seguridad del grupo en Gestión avanzada incluye también los gastos privados. Al restaurarla se crea una copia congelada que conserva las audiencias y convierte a los demás participantes en participantes virtuales. Cualquiera que tenga el archivo y su contraseña puede leer su contenido fuera de la aplicación; guárdalos por separado."
+    ]
+  },
+  {
+    "id": "spese",
+    "title": "Añadir y editar un gasto",
+    "paragraphs": [
+      "Elige Añadir gasto e introduce un título, una fecha, una categoría y notas. Añade uno o varios conceptos. En cada concepto, la casilla junto a un nombre indica quién comparte el coste; la estrella señala quién adelantó el dinero. Puede haber varios pagadores, con anticipos exactos o reparto automático del importe restante. Puedes crear categorías para el grupo y elegir un icono entre los símbolos disponibles; la selección se comparte con el grupo.",
+      "Elige partes iguales, porcentajes, importes exactos, ponderaciones o cantidades. Los campos de importe aceptan expresiones como 12,50 + 8,90 o 100 * (1 - 20 %). Comprueba siempre la vista previa: los importes pagados y las partes deben sumar el total.",
+      "Ejemplo: Anna paga 60 EUR para Anna, Luca y Bea a partes iguales. A cada uno le corresponden 20 EUR, por lo que Anna debe recibir 40 EUR. Los céntimos restantes se distribuyen de forma determinista hasta la unidad mínima de la moneda.",
+      "Usa el lápiz para editar y el icono de papelera para eliminar. Puedes quitar un concepto en el formulario; si eliminas el último, se borra todo el gasto. El historial conserva las versiones anteriores. Si alguien modificó el mismo gasto, vuelve a cargar la versión actual antes de confirmar.",
+      "En el móvil, cada gasto tiene acciones con nombre claro: Historial, Adjuntos, Plantilla, Duplicar, Editar y Eliminar. La visibilidad aparece en los gastos privados que puedes editar. En un ordenador, pasa el cursor sobre los iconos para leer sus descripciones. El botón ? junto a Gastos explica todas las acciones, incluso en el móvil o con el teclado, sin ejecutarlas."
+    ]
+  },
+  {
+    "id": "riservate",
+    "title": "Gastos privados y revelación",
+    "paragraphs": [
+      "Para un regalo u otro gasto privado, elige la audiencia autorizada. El autor, los pagadores y las personas incluidas en el reparto deben pertenecer a esa audiencia. Las personas excluidas no pueden ver el gasto ni pistas en saldos, informes o notificaciones. Los responsables del grupo tampoco pueden eludir la audiencia.",
+      "Puedes programar o realizar una revelación si tu rol lo permite. Si ya se confirmó un pago privado, utiliza la vista previa de conciliación y el consentimiento explícito: las deudas pagadas no se pueden trasladar sin más entre audiencias distintas. Después de una restauración, las revelaciones programadas quedan pausadas para revisión.",
+      "Sgancia aplica la privacidad dentro de la aplicación. No ofrece cifrado de extremo a extremo entre los usuarios y el administrador del servidor."
+    ]
+  },
+  {
+    "id": "valute",
+    "title": "Monedas y conversión",
+    "paragraphs": [
+      "Gestiona la moneda principal del grupo en sus ajustes. El selector ofrece 20 monedas heredadas; un superadministrador puede activar otras monedas ISO en Administración y operaciones → Políticas (la función está desactivada de forma predeterminada). JPY, KRW y VND no tienen decimales; BHD, JOD y KWD tienen tres. Para un gasto en otra moneda, selecciona su moneda original y usa un tipo de cambio automático o manual. El tipo aplicado se guarda con el gasto. Los tipos automáticos dependen de las monedas cubiertas por el servicio y no se garantiza que coincidan con los tipos bancarios.",
+      "Los importes se calculan y redondean según la unidad menor ISO de cada moneda. Cambiar la moneda principal del grupo requiere una vista previa y confirmación porque convierte los saldos existentes y conserva el historial. En el resumen, las distintas monedas se mantienen separadas: EUR y USD no se suman sin una conversión explícita."
+    ]
+  },
+  {
+    "id": "saldi",
+    "title": "Anticipos, deudas y saldos Smart",
+    "paragraphs": [
+      "Gastos del grupo incluye todos los gastos visibles para tu cuenta, incluidos los privados que tienes autorización para ver. Has pagado muestra lo que cubriste. Te deben y Debes muestran los importes pendientes; pueden diferir de tu saldo neto.",
+      "Selecciona Te deben para ver quién debería pagarte y confirmar lo que realmente has recibido. Selecciona Debes para ver a quién debes pagar. El resumen agrupa por cuenta; las personas sin cuenta que comparten nombre siguen separadas. El programa distribuye una confirmación conjunta entre los grupos y comprueba los importes vigentes.",
+      "Smart está activado de forma predeterminada en cada grupo y reduce los pasos de pago dentro de los límites de cada audiencia. Puedes desactivarlo en los ajustes del grupo. No modifica las cantidades debidas ni transfiere dinero. Las distintas audiencias privadas se mantienen separadas."
+    ]
+  },
+  {
+    "id": "rimborsi",
+    "title": "Liquidaciones, reembolsos y disputas",
+    "paragraphs": [
+      "Liquidar confirma que el dinero se recibió realmente. Para un miembro normal, solo puede confirmarlo el destinatario, no quien debe el dinero. El pagador puede registrar un aviso pendiente; los saldos cambian cuando el destinatario lo confirma. Se aplican reglas de delegación y administración a las personas sin cuenta.",
+      "En Reembolsos, consulta el estado, confirma la recepción o presenta una disputa con un motivo. Anular un reembolso revierte una confirmación y vuelve a abrir la deuda, conservando el historial; no devuelve dinero a una cuenta bancaria. Eliminar un gasto no elimina una transferencia ya registrada.",
+      "Una disputa de un gasto aparece en su historial. Las versiones anteriores siguen disponibles para las personas autorizadas."
+    ]
+  },
+  {
+    "id": "allegati",
+    "title": "Recibos, imágenes y papelera",
+    "paragraphs": [
+      "Adjunta fotos o documentos a un gasto o a un pago autorizado. Los formatos admitidos y los límites aparecen en la aplicación y un administrador puede configurarlos. Las imágenes se normalizan y los archivos se sirven después de comprobar los permisos; no son URL públicas permanentes.",
+      "Restaura gastos y grupos desde sus respectivas papeleras si tu rol lo permite. Los grupos archivados están ocultos de forma predeterminada: usa el icono de archivo junto a Tus grupos para mostrarlos. Que un elemento esté en la papelera no significa que se haya eliminado físicamente de las copias de seguridad."
+    ]
+  },
+  {
+    "id": "strumenti",
+    "title": "Plantillas, gastos recurrentes, búsqueda e informes",
+    "paragraphs": [
+      "Duplica un gasto o crea una plantilla para reutilizar sus conceptos. Los gastos recurrentes requieren configuración y confirmación explícita; quedan pausados después de una restauración. Los anticipos son pagos independientes con sus propias reglas: comprueba siempre la vista previa.",
+      "Búsqueda, estadísticas y cierre de cuentas ofrecen filtros, gráficos, presupuestos, simulaciones y cierre de grupos. Una simulación no registra pagos. La importación y exportación admiten CSV y JSON, además de informes PDF, según los permisos de audiencia. Antes de importar, comprueba las correspondencias de participantes, los repartos y la información de origen para evitar duplicados."
+    ]
+  },
+  {
+    "id": "notifiche",
+    "title": "Notificaciones y actualización automática",
+    "paragraphs": [
+      "Abre la campana del resumen o elige Notificaciones en el menú. El mismo centro está disponible en Ajustes → Notificaciones → Mostrar notificaciones. Bandeja de entrada, Sin leer, Archivo y Papelera te permiten gestionar tus elementos; las preferencias están en Ajustes. El centro solo muestra eventos que tienes permiso para ver. El archivo y la papelera siguen el periodo de conservación. Configura la frecuencia, la zona horaria, la duración y los umbrales para tu cuenta o un grupo. El correo electrónico y Telegram son opcionales; el correo requiere una dirección verificada y SMTP configurado. Los mensajes externos son genéricos y te dirigen a la información protegida en Sgancia.",
+      "La aplicación se actualiza tras un cambio y los demás clientes se ponen al día aproximadamente cada dos segundos mientras la página está visible. Los formularios que ya has editado no se sobrescriben. Si no hay conexión, comprueba el estado antes de volver a intentarlo: un error de conexión no significa que el cambio no se haya guardado."
+    ]
+  },
+  {
+    "id": "telegram",
+    "title": "Telegram en tu cuenta",
+    "paragraphs": [
+      "El administrador activa Telegram en los ajustes globales y guarda los cambios; no hace falta acceder al terminal. Abre el bot desde el resumen, envía /id, introduce ese identificador en los ajustes de tu cuenta y crea un enlace de un solo uso válido durante cinco minutos. Solo tu identificador puede completar la vinculación en un chat privado.",
+      "El acceso a gastos privados y las notificaciones requieren consentimientos separados y están desactivados de forma predeterminada. Usa /groups, /balances, /expense, /expenses, /trash, /photo, /reimbursements y /notifications. El asistente muestra una vista previa para que la confirmes. Desconecta desde la web o envía /disconnect; los comandos avanzados abren la aplicación web.",
+      "Nunca envíes al bot la clave global, tu contraseña ni códigos MFA. Telegram es un servicio externo que recibe los datos que autorizas. Las fotos de recibos guardadas por el bot se pueden abrir después en Adjuntos desde la web cuando un superadministrador haya activado el OCR local."
+    ]
+  },
+  {
+    "id": "admin",
+    "title": "Administradores y recuperación de la instalación",
+    "paragraphs": [
+      "El administrador global gestiona los registros, los roles globales, SMTP, la clave de acceso, las políticas, Telegram, los enlaces para invitados, la auditoría y las copias de seguridad. Un administrador de grupo gestiona solo su grupo. La primera cuenta creada durante la configuración inicial es superadministradora. Otro superadministrador puede conceder o revocar este rol sin eliminar la cuenta; el último superadministrador está protegido. Los privilegios no dependen del nombre.",
+      "Las copias de seguridad automáticas y los enlaces para invitados están desactivados de forma predeterminada; las notificaciones externas y Telegram requieren configuración. Conserva las claves de cifrado y recuperación por separado del servidor. Restaurar un archivo .sgb requiere las claves originales. Un archivo .sgp requiere su contraseña, mientras que la clave del nuevo servidor autoriza la configuración inicial.",
+      "Una restauración revoca sesiones, invitaciones y enlaces sensibles, y pausa las automatizaciones. Comprueba los usuarios, los saldos y las tareas programadas antes de volver a activarlas. Para actualizar o recuperar el servicio, sigue las guías operativas correspondientes a la versión instalada.",
+      "En Registros e invitaciones globales, elige el modo vigente y gestiona las solicitudes pendientes: Aprobar activa la cuenta; Rechazar la suspende sin eliminarla. Las invitaciones globales tienen una duración de 1 a 90 días, un estado y filtros. Renovar conserva el mismo código; Regenerar crea uno nuevo y revoca el anterior; Eliminar / revocar lo invalida y conserva el historial. El enlace solo se copia al crearlo o regenerarlo y nunca se envía por correo automáticamente. Las invitaciones de cuenta y grupo siguen estando en el grupo.",
+      "Solo los superadministradores asignan roles globales y eligen los permisos de administración: cuentas, registros, SMTP, acceso, políticas, invitados, Telegram, copias de seguridad, auditoría y sesiones. Los nuevos administradores no reciben permisos adicionales. Una invitación puede proponer un rol; en el modo de aprobación no tiene efecto hasta que un superadministrador aprueba la solicitud. Las asignaciones privilegiadas requieren contraseña y MFA, si está habilitado. Revocar un rol no elimina la cuenta ni sus saldos.",
+      "Las invitaciones compartidas se crean en Administración → Registros e invitaciones globales: configura la duración y la cuota, y renuévalas, revócalas o regénéralas de forma manual o automática. Los superadministradores pueden suspender, reactivar y eliminar cuentas de cualquier nivel con su contraseña y MFA; están protegidos el último superadministrador activo y su propia cuenta. La eliminación anonimiza el perfil y conserva los gastos compartidos, transfiriendo la propiedad o moviendo los grupos a la papelera.",
+      "Los superadministradores pueden descargar un archivo portátil .sgp completo. En un destino vacío, restáuralo desde la configuración inicial sin crear otro administrador. Usa SGANCIA_ENCRYPTION_KEY del nuevo servidor y la contraseña del archivo. Los ajustes globales controlan si se permiten las copias de seguridad de grupos y sus límites.",
+      "Para migrar: descarga un archivo .sgp completo del origen, instala una versión compatible en un destino vacío con claves técnicas nuevas, abre Configurar instalación → Restaurar o migrar e indica SGANCIA_ENCRYPTION_KEY del nuevo servidor, el archivo y su contraseña. No crees primero una cuenta de administrador. Tras la recuperación, usa la clave global y las cuentas originales, y revisa las automatizaciones antes de activarlas. Los archivos .sgb usan el procedimiento de restauración del servidor, no este formulario."
+    ]
+  },
+  {
+    "id": "stato",
+    "title": "Disponible, opcional y planificado",
+    "paragraphs": [
+      "Disponible: cuentas y seguridad, grupos y roles, gastos compuestos y privados, monedas, saldos Smart, reembolsos, adjuntos, historial, importación y exportación, estadísticas, notificaciones y el bot de Telegram.",
+      "Opcional o sujeto a configuración: Telegram, SMTP y verificación del correo, notificaciones por correo, copias de seguridad automáticas y comprobaciones de restauración, enlaces para invitados, gastos recurrentes y revelaciones programadas. Algunas opciones corresponden al administrador global; otras, al autor o a los responsables del grupo.",
+      "La PWA instalable conserva la estructura de la aplicación y los recursos estáticos. Están disponibles la consulta sin conexión opcional y una cola cifrada para gastos públicos. Un superadministrador debe activar el OCR local para las imágenes; este sugiere texto e importes editables y nunca guarda un gasto automáticamente. No admite PDF. Siguen pendientes comprobaciones reales en iOS, Android y escritorio, claves de acceso en Mac/iPhone, SMTP y Telegram, servidor Linux, HTTPS/proxy y CI remoto. Esta es una versión de desarrollo, no una afirmación de que la primera versión estable esté lista.",
+      "Están disponibles las copias portátiles para instalaciones y grupos, la restauración inicial y la personalización del almacenamiento. Siguen planificados: refuerzo de seguridad con pruebas de ataque aisladas; investigación sobre cifrado de extremo a extremo (hoy no disponible); inicio de sesión con Google/GitHub como complemento a las cuentas de Sgancia. La gestión global ya permite varios superadministradores, roles globales en invitaciones y aprobaciones, y permisos de administrador global. La hoja de ruta diferencia las tareas planificadas de las funciones realmente disponibles."
+    ]
+  },
+  {
+    "id": "pwa",
+    "title": "Instalar y actualizar Sgancia",
+    "paragraphs": [
+      "Instala la PWA desde un origen seguro: HTTPS o localhost. En iPhone/iPad, abre Sgancia en Safari, pulsa Compartir y elige Añadir a pantalla de inicio. En Mac y navegadores compatibles, elige Instalar Sgancia o la opción equivalente del menú.",
+      "Las actualizaciones se descargan en segundo plano y Sgancia muestra Actualizar ahora cuando están listas. En Ajustes → Mi cuenta → Datos sin conexión en este navegador, elige grupos y guarda únicamente gastos públicos cifrados con un código sin conexión independiente de al menos 12 caracteres. Es distinto de tu contraseña y no se puede recuperar. Se excluyen los gastos privados y los adjuntos. Sin conexión puedes poner en cola un gasto público sencillo, dividido por igual y con un solo pagador; los saldos solo cambian después de las comprobaciones de permisos en línea y de la sincronización. Los cambios de permisos no pueden actualizar una copia ya descargada mientras el dispositivo está desconectado. El service worker no almacena las respuestas de la API."
+    ]
+  }
+]
